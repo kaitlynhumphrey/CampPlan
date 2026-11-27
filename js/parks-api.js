@@ -36,6 +36,7 @@ class ApiInterace{
     
     const jason = await res.json();
     var siteList = [];
+    console.log(jason)
 
     // populate siteList with campsites and return siteList
     jason.data.sites.forEach(object=>{
@@ -98,9 +99,14 @@ class ApiInterace{
 
 class Query{
   //helper class that simplifies passing params into the API call's query
-  constructor(campingTypes=[], activityTypes=[], facilityTypes=[], hasCampfireBan=null, pageSize=10){
+  constructor(campingTypes=[], activityTypes=[], facilityTypes=[], documentID=[],hasCampfireBan=null, pageSize=10){
     this.filters = {}
     //if the params have length then add their contents as filters
+    this.filters.parkPhotos = {"imageUrl": {"notNull": true}};
+
+    if(documentID.length){
+      this.filters.documentId = {"in": documentID}
+    }
     if(campingTypes.length){
         this.filters.parkCampingTypes =  {"campingType": {"campingTypeName": {"in": null}}};
         }
@@ -121,7 +127,7 @@ class Query{
             `query Sites($filters: SiteFiltersInput) {
         sites(filters: $filters, pagination: { page: 1, pageSize: ${pageSize} }) {
             documentId
-            siteName
+            siteName 
             parkPhotos {
             imageUrl
             }
@@ -170,8 +176,9 @@ var query = new Query(
   [],
   ['Cycling'],
   [],
+  ["wohszbd3d7on50w2187gpuvu","e05jy3yaohrj6tctvmx0pd7o"],
   false,
-  2
+  5
 )
 var inter = new ApiInterace()
 var testList = await inter.fetchSites(query.query, query.variables)
