@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Campsite Matcher</title>
     <link rel="stylesheet" href="css/general.css" />
     <link rel="stylesheet" href="css/campsite-matcher.css" />
@@ -10,7 +14,7 @@
     <header>
       <h2 id="title">Camp Plan</h2>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <ul>
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
@@ -26,11 +30,12 @@
       </nav>
     </header>
 
+    <main>
     <h1 class="page-title">Plan Your Trip</h1>
 
     <div class="container page-content">
       <form id="campsite-form" action="#" method="post">
-        <section>
+        <fieldset>
           <div>
             <p class="question-number">1</p>
             <p class="question-label">Question</p>
@@ -39,7 +44,7 @@
           </div>
 
           <div class="question">
-            <h3>Answer</h3>
+           <legend><h3>Answer</h3></legend>
 
             <div class="form-set">
               <label for="field1">Field 1</label>
@@ -51,9 +56,10 @@
               <input type="text" id="field2" name="field2" />
             </div>
           </div>
-        </section>
+        </fieldset>
+
         <hr />
-        <section>
+        <fieldset>
           <div class="field-title">
             <p class="question-number">2</p>
             <p class="question-label">Question</p>
@@ -62,7 +68,7 @@
           </div>
 
           <div class="question">
-            <h3>Answer</h3>
+            <legend><h3>Answer</h3></legend>
 
             <div class="form-set">
               <label for="field3">Field 1</label>
@@ -74,13 +80,14 @@
               <input type="text" id="field4" name="field4" />
             </div>
           </div>
-        </section>
+        </fieldset>
       </form>
     </div>
 
-    <div class="submit">
+    
       <input type="submit" form="campsite-form" value="Submit" />
-    </div>
+    
+    </main>
 
     <footer>
       <p>contact information</p>

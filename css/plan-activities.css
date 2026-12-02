@@ -55,3 +55,65 @@
     margin-bottom: 100px;
    
 }
+
+fieldset{
+    border:none;
+}
+
+/* Tablet screens */
+@media screen and (max-width: 900px) {
+
+
+    .campsite-image {
+        max-width: 250px;
+    }
+
+    .itinerary-item {
+        margin-left: 10px;
+    }
+
+}
+
+/* Mobile screens */
+@media screen and (max-width: 600px) {
+
+
+    .container {
+        padding: 10px;
+    }
+
+    .campsite-image {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+    }
+
+    .itinerary-item {
+        float: none;
+        margin-left: 0;
+    }
+
+    .activity-button {
+        float: none;
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    .activity-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+
+    .activity-button2 {
+        margin-top: 20px;
+    }
+
+    .action-buttons {
+        margin-bottom: 40px;
+    }
+
+}
