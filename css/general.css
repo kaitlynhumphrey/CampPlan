@@ -159,7 +159,18 @@ footer {
   width: 100%;
 }
 
+@media screen and (max-width: 900px) {
+
+    .page-content {
+        width: 90%;
+    }
+  }
+
 @media screen and (max-width: 600px) {
+
+   .page-content {
+        width: 95%;
+    }
 
     header {
         padding: 15px;
@@ -194,6 +205,7 @@ footer {
     }
 
     .form-set input {
+        width: 100%;
         box-sizing: border-box;
     }
 

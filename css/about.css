@@ -21,9 +21,6 @@
 
 @media screen and (max-width: 900px) {
 
-    .page-content {
-        width: 90%;
-    }
 
     .company-image {
         max-width: 400px;
@@ -33,9 +30,6 @@
 
 @media screen and (max-width: 600px) {
 
-    .page-content {
-        width: 95%;
-    }
 
     .company-image {
         float: none;

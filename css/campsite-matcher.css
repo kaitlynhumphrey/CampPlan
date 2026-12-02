@@ -2,9 +2,12 @@
   Styling for components of CampsiteMatcher.html
 ----------------------------------------------------------*/
 
-.submit{
-    text-align: center;
+input[type="submit"]{
+    display:block;
     margin-bottom: 100px;
+    margin: auto auto 100px auto;
+   
+  
 }
  fieldset {
   border: none;
@@ -12,10 +15,6 @@
 
  /* Tablet screens */
 @media screen and (max-width: 900px) {
-
-    .page-content {
-        width: 90%;
-    }
 
     .form-set {
         margin-right: 20px;
@@ -26,19 +25,10 @@
 /* Mobile screens */
 @media screen and (max-width: 600px) {
 
-    .page-content {
-        width: 95%;
-    }
-
     .question {
         padding: 10px;
     }
 
-    .form-set {
-        float: none;
-        margin-right: 0;
-        margin-bottom: 15px;
-    }
 
     .form-set input {
         width: 100%;
