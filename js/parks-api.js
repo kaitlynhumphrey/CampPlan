@@ -35,16 +35,17 @@ class ApiInterace {
     var siteList = [];
 
     // populate siteList with campsites and return siteList
-    jason.data.sites.forEach((object) => {
+    jason.data.protectedAreas.forEach((object) => {
       siteList.push(
         new CampSite(
           object.documentId,
-          object.siteName,
+          object.protectedAreaName,
           this.parsePhotos(object.parkPhotos),
           this.parseCampingTypes(object.parkCampingTypes),
           this.parseActivties(object.parkActivities),
           this.parseFacilities(object.parkFacilities),
-          object.protectedArea.hasCampfireBan,
+          object.hasCampfireBan,
+          this.parseRegion(object.managementAreas),
         ),
       );
     });
@@ -89,6 +90,16 @@ class ApiInterace {
     });
     return campingTypesList;
   }
+
+  parseRegion(managementAreas = []) {
+    var region = null;
+    managementAreas.forEach((managementArea) => {
+      if (region == null && managementArea.region) {
+        region = managementArea.region.regionName;
+      }
+    });
+    return region;
+  }
 }
 
 class Query {
@@ -104,7 +115,7 @@ class Query {
     //if the params have length then add their contents as filters
     if (campingTypes.length) {
       this.filters.parkCampingTypes = {
-        'campingType': { 'campingTypeName': { 'in': null } },
+        'campingType': { 'campingTypeName': { 'in': campingTypes } },
       };
     }
     if (activityTypes.length) {
@@ -114,22 +125,25 @@ class Query {
     }
     if (facilityTypes.length) {
       this.filters.parkFacilities = {
-        'facilityType': { 'facilityName': { 'in': null } },
+        'facilityType': { 'facilityName': { 'in': facilityTypes } },
       };
     }
     //if it's not null then add hasCampfireBan
     if (hasCampfireBan != null) {
-      this.filters.protectedArea = {
-        'hasCampfireBan': { 'eq': hasCampfireBan },
-      };
+      this.filters.hasCampfireBan = { 'eq': hasCampfireBan };
     }
+
+    this.filters.parkPhotos = {
+      'imageUrl': { 'notNull': true },
+    };
 
     this.variables = { 'filters': this.filters };
     //this the base query
-    this.query = `query Sites($filters: SiteFiltersInput) {
-        sites(filters: $filters, pagination: { page: 1, pageSize: ${pageSize} }) {
+    this.query = `query ProtectedAreas($filters: ProtectedAreaFiltersInput) {
+        protectedAreas(filters: $filters, pagination: { page: 1, pageSize: ${pageSize} }) {
             documentId
-            siteName
+            protectedAreaName
+            hasCampfireBan
             parkPhotos {
             imageUrl
             }
@@ -143,13 +157,15 @@ class Query {
                 facilityName
             }
             }
-            protectedArea {
-            hasCampfireBan
-            }
             parkCampingTypes {
               campingType {
                 campingTypeName
                 }
+            }
+            managementAreas {
+              region {
+                regionName
+              }
             }
         }
       }`;
@@ -179,9 +195,3 @@ class CampSite {
     Object.freeze(this);
   }
 }
-
-var query = new Query([], ['Cycling'], [], false, 2);
-var inter = new ApiInterace();
-var testList = await inter.fetchSites(query.query, query.variables);
-
-console.log(testList);
