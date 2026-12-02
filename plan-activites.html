@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Plan Activities</title>
     <link rel="stylesheet" href="css/general.css" />
     <link rel="stylesheet" href="css/plan-activities.css" />
@@ -10,7 +14,7 @@
     <header>
       <h2 id="title">Camp Plan</h2>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <ul>
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
@@ -25,6 +29,8 @@
         </ul>
       </nav>
     </header>
+
+    <main>
 
     <h1 class="page-title">Activities</h1>
 
@@ -86,8 +92,8 @@
         </div>
 
         <form action="#" method="post">
-          <section>
-            <div class="question">
+          
+            <fieldset class="question">
               <h3>Add an Activity</h3>
 
               <div class="form-set">
@@ -113,17 +119,19 @@
               <div class="activity-button2">
                 <button type="button">Add Activity</button>
               </div>
-            </div>
-          </section>
+            </fieldset>
+          
         </form>
       </div>
 
       <div class="action-buttons">
-        <button id="back-button" type="button">Go Back</button>
+        <button id="back-button" type="button" >Go Back</button>
 
         <button id="save-button" type="button">Save Plan</button>
       </div>
     </div>
+
+    </main>
 
     <footer>
       <p>contact information</p>
