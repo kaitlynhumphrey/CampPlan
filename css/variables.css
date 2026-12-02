@@ -9,14 +9,17 @@
 
 :root {
   /* -- Colour Palette -- */
-  --primary-light1: rgb(254, 248, 236);
+  --primary-light: rgb(251, 248, 243);
 
   --primary-green: #536b42;
-  --secondary-orange: #d48a54;
-  --secondary-sand: #e8c9a7;
-  --text-brown: #795548;
+  --primary-gray: rgb(80, 80, 80);
 
-  --primary-dark2: rgb(80, 80, 80);
+  --secondary-orange: #d48a54;
+  --secondary-sand: #f3d4b4;
+  --secondary-green: #d6eac9;
+
+  --text-brown: #543d34;
+  --text-green: #334428;
 
   /* -- Borders -- */
   --border-radius-large: 16px;
@@ -29,6 +32,7 @@
   --box-shadow-light: rgba(0, 0, 0, 0.025);
 
   /* -- Gap Dimensions -- */
+  --gap-large: 1.5rem;
   --gap-medium: 1rem;
   --gap-small: 0.75rem;
   --gap-xsmall: 0.5rem;

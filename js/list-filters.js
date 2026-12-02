@@ -38,23 +38,24 @@ const ACTIVITIES = {
   'disc-golf': 'Disc golf',
 };
 
-function createCheckbox(name, value, textContent) {
+function createCheckbox(name, textContent) {
   let label = document.createElement('label');
   label.classList.add('checkbox-item');
 
   let input = document.createElement('input');
   input.type = 'checkbox';
   input.name = name;
-  input.value = value;
+  input.value = textContent;
 
   label.append(input, textContent);
 
   return label;
 }
 
+// TODO: Remove unnecessary `code` from this function & change lookup tables to arrays.
 function createCheckboxList(listElement, name, lookupTable) {
   for (const [code, textContent] of Object.entries(lookupTable)) {
-    checkbox = createCheckbox(name, code, textContent);
+    checkbox = createCheckbox(name, textContent);
     listElement.appendChild(checkbox);
   }
 }
@@ -78,9 +79,15 @@ function initCollapsibleLists(maxVisible = 3) {
 }
 
 let facilitiesList = document.getElementById('facilitiesList');
-let activitiesList = document.getElementById('activitiesList');
-
 createCheckboxList(facilitiesList, 'facilitiesList', FACILITIES);
-createCheckboxList(activitiesList, 'activitiesList', ACTIVITIES);
+[...facilitiesList.children].forEach((child) => {
+  child.classList.add('facility-filter');
+});
 
-initCollapsibleLists(3);
+let activitiesList = document.getElementById('activitiesList');
+createCheckboxList(activitiesList, 'activitiesList', ACTIVITIES);
+[...activitiesList.children].forEach((child) => {
+  child.classList.add('activity-filter');
+});
+
+initCollapsibleLists();
