@@ -33,3 +33,36 @@
   --gap-small: 0.75rem;
   --gap-xsmall: 0.5rem;
 }
+
+@font-face {
+  font-family: 'Knewave';
+  font-weight: 400;
+  font-style: normal;
+  src: url('../fonts/Knewave-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'Slackside One';
+  font-weight: 400;
+  font-style: normal;
+  src: url(../fonts/SlacksideOne-Regular.ttf);
+}
+
+@font-face {
+  font-family: 'Gaegu Bold';
+  font-weight: 700;
+  font-style: normal;
+  src: url(../fonts/Gaegu-Bold.ttf);
+}
+
+@font-face {
+  font-family: 'ShantellSans';
+  src: url('../fonts/ShantellSans-VariableFont_BNCE\,INFM\,SPAC\,wght.ttf');
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings:
+    'BNCE' 32,
+    'INFM' 32,
+    'SPAC' 18;
+}
