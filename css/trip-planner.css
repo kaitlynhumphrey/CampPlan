@@ -9,23 +9,71 @@
 /* -- Main Layout -- */
 #tripPlannerGrid {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: fit-content(300px) 1fr fit-content(300px);
 
-  gap: 1rem;
+  gap: var(--gap-large);
+}
+
+/* -- Search & Filter Section -- */
+
+#searchMenu {
+  padding: 1rem;
+}
+
+.stacked-field {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+label,
+legend {
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--primary-gray);
+}
+
+.filter-heading {
+  margin: 0;
+}
+
+.filter {
+  border: none;
+  padding: 0;
+}
+
+.filter legend {
+  margin-bottom: var(--gap-xsmall);
+}
+
+.checkbox-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-xsmall);
+}
+
+.checkbox-item {
+  text-transform: none;
+}
+
+.checkbox-item input {
+  margin-right: 8px;
 }
 
 /* -- Park Results Section -- */
 #parksGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+  gap: var(--gap-large);
 }
 
 /* -- Park Cards -- */
-.park-card {
-  display: grid;
-  grid-template-columns: 1fr;
+.park-card.container {
+  height: fit-content;
   box-sizing: border-box;
+
+  padding: 0;
 
   width: 100%;
 }
@@ -36,15 +84,108 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
 
-  border-radius: var(--border-radius-small);
+  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
 }
 
-.park-card .park-name {
-  font-size: 1.25rem;
-  display: inline-block;
+.park-info {
+  padding: 0 1rem;
+}
+
+.park-info > * {
+  padding: 0;
+  margin: var(--gap-medium) 0;
+}
+
+.park-name {
+  font-size: 1.5rem;
 
   /* Truncate long park names, full name included in tooltip */
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  overflow: hidden;
+}
+
+.park-info > .park-attributes:last-child {
+  margin-bottom: var(--gap-medium);
+}
+
+.park-attributes-heading {
+  margin: 0 0 0.25rem;
+
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--primary-gray);
+}
+
+.park-attributes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.park-attributes-list li {
+  line-height: 1.4;
+
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+
+  border-radius: 999px;
+}
+
+.park-attributes-list.facilities li {
+  background-color: var(--secondary-sand);
+  color: var(--text-brown);
+}
+
+.park-attributes-list.activities li {
+  background-color: var(--secondary-green);
+  color: var(--text-green);
+}
+
+/* "+N more" pill */
+.park-attributes-list li.more {
+  padding: 0;
+  background: none;
+}
+
+.park-attributes-list li.more button {
+  font: inherit;
+  padding: 0.2rem 0.65rem;
+
+  background: none;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.park-attributes-list li.more button:hover {
+  border-style: solid;
+}
+
+/* -- Trip Overview -- */
+
+#tripOverview {
+  min-width: 300px;
+  margin-right: var(--gap-medium);
+}
+
+.stop-container {
+  border: 2px solid var(--border-light);
+  border-radius: var(--border-radius-small);
+  padding: var(--gap-medium) var(--gap-xsmall);
+}
+
+.stop-number {
+  border-radius: var(--border-radius-small);
+  background-color: black;
+  color: white;
+  padding: 0.5rem 0.75rem;
+  font-weight: bold;
 }

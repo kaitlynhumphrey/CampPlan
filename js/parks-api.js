@@ -1,4 +1,3 @@
-
 // Data returned (one object per park)
 // documentId
 // parkName
@@ -14,114 +13,137 @@
 // activityTypes: string[ ]
 // facilityTypes: string[ ]
 // hasCampfireBan: bool
-// Different filters combine with AND, values within one list combine with OR 
+// Different filters combine with AND, values within one list combine with OR
 // ^ ur requesting protected areas
 // lmk if you have any questions
 
-class ApiInterace{
-  constructor(){
-    return(0);
+class ApiInterace {
+  constructor() {
+    return 0;
   }
-  async fetchSites(query, variables){
+  async fetchSites(query, variables) {
     //fetches a list of items from the API given query and variables, returns a collection of campsite objects
     //this is built to be used with the query helper class kinda like, fetchSites(Query.query, Query.variables)
     const url = `https://bcparks.api.gov.bc.ca/graphql`;
-    const res = await fetch(url, 
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({query, variables})
-      }
-    );
-    
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+    });
+
     const jason = await res.json();
     var siteList = [];
 
     // populate siteList with campsites and return siteList
-    jason.data.sites.forEach(object=>{
+    jason.data.protectedAreas.forEach((object) => {
       siteList.push(
         new CampSite(
           object.documentId,
-          object.siteName,
+          object.protectedAreaName,
           this.parsePhotos(object.parkPhotos),
           this.parseCampingTypes(object.parkCampingTypes),
           this.parseActivties(object.parkActivities),
           this.parseFacilities(object.parkFacilities),
-          object.protectedArea.hasCampfireBan
-        )
+          object.hasCampfireBan,
+          this.parseRegion(object.managementAreas),
+        ),
       );
-    })
+    });
 
-    return(siteList);
+    return siteList;
   }
-  parseFacilities(facilities=[]){
+  parseFacilities(facilities = []) {
     //hey whats this?! another putride method.. who would've guessed...
     var facilityList = [];
-    facilities.forEach(facility=>{
+    facilities.forEach((facility) => {
       facilityList.push(facility.facilityType.facilityName);
-    })
-    return(facilityList);
+    });
+    return facilityList;
   }
 
-  parsePhotos(photos=[]){
+  parsePhotos(photos = []) {
     //another disgusting methods
     //parses response object for image url's
     var photoList = [];
-    photos.forEach(photo=>{
+    photos.forEach((photo) => {
       photoList.push(photo.imageUrl);
-    })
-    return(photoList);
+    });
+    return photoList;
   }
 
-  parseActivties(activities=[]){
+  parseActivties(activities = []) {
     //probably the ugliest method you've ever seen
     //parse response objects for thier activity types
     var activityList = [];
-    activities.forEach(activityType => {
+    activities.forEach((activityType) => {
       activityList.push(activityType.activityType.activityName);
-    })
-    return(activityList);
+    });
+    return activityList;
   }
 
-  parseCampingTypes(campingTypes=[]){
+  parseCampingTypes(campingTypes = []) {
     //WOOPDY DOO, another. ugg. method.
     //parse response object for camping types
     var campingTypesList = [];
-    campingTypes.forEach(object => {
-      campingTypesList.push(object.campingType.campingTypeName)
+    campingTypes.forEach((object) => {
+      campingTypesList.push(object.campingType.campingTypeName);
     });
-    return(campingTypesList);
+    return campingTypesList;
   }
 
+  parseRegion(managementAreas = []) {
+    var region = null;
+    managementAreas.forEach((managementArea) => {
+      if (region == null && managementArea.region) {
+        region = managementArea.region.regionName;
+      }
+    });
+    return region;
+  }
 }
 
-
-class Query{
+class Query {
   //helper class that simplifies passing params into the API call's query
-  constructor(campingTypes=[], activityTypes=[], facilityTypes=[], hasCampfireBan=null, pageSize=10){
-    this.filters = {}
+  constructor(
+    campingTypes = [],
+    activityTypes = [],
+    facilityTypes = [],
+    hasCampfireBan = null,
+    pageSize = 10,
+  ) {
+    this.filters = {};
     //if the params have length then add their contents as filters
-    if(campingTypes.length){
-        this.filters.parkCampingTypes =  {"campingType": {"campingTypeName": {"in": null}}};
-        }
-    if(activityTypes.length){
-        this.filters.parkActivities = {"activityType": {"activityName": {"in": activityTypes}}};
-        }
-    if(facilityTypes.length){
-        this.filters.parkFacilities = {"facilityType": {"facilityName": {"in": null}}};
-        }
+    if (campingTypes.length) {
+      this.filters.parkCampingTypes = {
+        'campingType': { 'campingTypeName': { 'in': campingTypes } },
+      };
+    }
+    if (activityTypes.length) {
+      this.filters.parkActivities = {
+        'activityType': { 'activityName': { 'in': activityTypes } },
+      };
+    }
+    if (facilityTypes.length) {
+      this.filters.parkFacilities = {
+        'facilityType': { 'facilityName': { 'in': facilityTypes } },
+      };
+    }
     //if it's not null then add hasCampfireBan
-    if(hasCampfireBan != null){
-        this.filters.protectedArea = {"hasCampfireBan": {"eq": hasCampfireBan}};
-        }
+    if (hasCampfireBan != null) {
+      this.filters.hasCampfireBan = { 'eq': hasCampfireBan };
+    }
 
-    this.variables = {"filters": this.filters}
-    //this the base query 
-    this.query = 
-            `query Sites($filters: SiteFiltersInput) {
-        sites(filters: $filters, pagination: { page: 1, pageSize: ${pageSize} }) {
+    this.filters.parkPhotos = {
+      'imageUrl': { 'notNull': true },
+    };
+
+    this.variables = { 'filters': this.filters };
+    //this the base query
+    this.query = `query ProtectedAreas($filters: ProtectedAreaFiltersInput) {
+        protectedAreas(filters: $filters, pagination: { page: 1, pageSize: ${pageSize} }) {
             documentId
-            siteName
+            protectedAreaName
+            hasCampfireBan
             parkPhotos {
             imageUrl
             }
@@ -135,23 +157,33 @@ class Query{
                 facilityName
             }
             }
-            protectedArea {
-            hasCampfireBan
-            }
             parkCampingTypes {
               campingType {
                 campingTypeName
                 }
             }
+            managementAreas {
+              region {
+                regionName
+              }
+            }
         }
-      }`
-    }
+      }`;
+  }
 }
 
-class CampSite{
+class CampSite {
   //this is a helper class to represent a campsite
-  constructor(documentId, parkName, parkPhotos,
-     campingTypes, activityTypes, facilityTypes, hasCampfireBan, region){
+  constructor(
+    documentId,
+    parkName,
+    parkPhotos,
+    campingTypes,
+    activityTypes,
+    facilityTypes,
+    hasCampfireBan,
+    region,
+  ) {
     this.documentId = documentId;
     this.parkName = parkName;
     this.parkPhotos = parkPhotos;
@@ -163,18 +195,3 @@ class CampSite{
     Object.freeze(this);
   }
 }
-
-
-
-var query = new Query(
-  [],
-  ['Cycling'],
-  [],
-  false,
-  2
-)
-var inter = new ApiInterace()
-var testList = await inter.fetchSites(query.query, query.variables)
-
-console.log(testList)
-

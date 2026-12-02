@@ -1,22 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Campsite Planner Home Page</title>
     <link rel="stylesheet" href="css/general.css" />
     <link rel="stylesheet" href="css/index.css" />
-
   </head>
 
   <body>
-  
-
     <header>
-      <p id="title">Camp Plan</p>
-
+      <a href="index.html" id="homeLink" tabindex="1">
+        <img
+          src="icons/camp_plan_icon.svg"
+          alt="Camp Plan - Home"
+          width="64"
+          height="64"
+        />
+        <h1 id="title">Camp Plan</h1>
+      </a>
       <nav aria-label="Main navigation">
         <ul>
           <li class="navbar"><a href="index.html">Home</a></li>
@@ -34,52 +37,60 @@
     </header>
 
     <main>
-
-    <div class="camp-header">
-      <h1>Camp Plan</h1>
-      <p>text</p>
-    </div>
-
-    <div class="index-container">
-      <div class="items">
-        <h2>Welcome</h2>
-        <p>Site Description</p>
+      <div class="camp-header">
+        <h1>Camp Plan</h1>
+        <p>text</p>
       </div>
 
-      <video autoplay muted loop playsinline>
-        <source src="videos/forest.mp4" type="video/mp4" />
-      </video>
-    </div>
-
-    <div class="index-contents">
-      <a href="Campsite-About.html">
-        <div class="contents">
-          <h3>About</h3>
-          <img class="index-image" src="photos/campfire.jpg" alt="campfire in woods" />
-          <p>Learn more about us</p>
+      <div class="index-container">
+        <div class="items">
+          <h2>Welcome</h2>
+          <p>Site Description</p>
         </div>
-      </a>
 
-      <a href="CampsiteMatcher.html">
-        <div class="contents">
-          <h3>Campsite Matcher</h3>
-          <img class="index-image" src="photos/tent.jpg" alt="campsite overlooking lake" />
-          <p>Fill out a form and we will suggest campsites</p>
-        </div>
-      </a>
+        <video autoplay muted loop playsinline>
+          <source src="videos/forest.mp4" type="video/mp4" />
+        </video>
+      </div>
 
-      <a href="trip-planner.html">
-        <div class="contents">
-          <h3>Trip Planner</h3>
-          <img class="index-image" src="photos/hiking.jpg" alt="hikers in the mountains" />
-          <p>Create your dream camping trip</p>
-        </div>
-      </a>
-    </div>
+      <div class="index-contents">
+        <a href="Campsite-About.html">
+          <div class="contents">
+            <h3>About</h3>
+            <img
+              class="index-image"
+              src="photos/campfire.jpg"
+              alt="campfire in woods"
+            />
+            <p>Learn more about us</p>
+          </div>
+        </a>
 
-  </main>
+        <a href="CampsiteMatcher.html">
+          <div class="contents">
+            <h3>Campsite Matcher</h3>
+            <img
+              class="index-image"
+              src="photos/tent.jpg"
+              alt="campsite overlooking lake"
+            />
+            <p>Fill out a form and we will suggest campsites</p>
+          </div>
+        </a>
 
-    
+        <a href="trip-planner.html">
+          <div class="contents">
+            <h3>Trip Planner</h3>
+            <img
+              class="index-image"
+              src="photos/hiking.jpg"
+              alt="hikers in the mountains"
+            />
+            <p>Create your dream camping trip</p>
+          </div>
+        </a>
+      </div>
+    </main>
 
     <footer>
       <p>contact information</p>
