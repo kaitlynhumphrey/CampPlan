@@ -100,7 +100,7 @@ class ApiInterace{
 class Query{
   //helper class that simplifies passing params into the API call's query
   constructor(campingTypes=[], activityTypes=[], facilityTypes=[], documentID=[],hasCampfireBan=null, pageSize=10){
-    this.filters = ;
+    this.filters ={} ;
     //if the params have length then add their contents as filters
     this.filters.parkPhotos = {"imageUrl": {"notNull": true}};
 
