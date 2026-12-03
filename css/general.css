@@ -10,14 +10,12 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 0;
   padding: 0;
-  
-
- 
 }
 
-html, body {
-   min-height: 100vh;
-   margin: 0;
+html,
+body {
+  min-height: 100vh;
+  margin: 0;
 }
 
 h2 {
@@ -29,7 +27,7 @@ h2 {
 /* -- Header -- */
 header {
   display: grid;
-  grid-template-columns: 1fr auto 1fr ;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
 
   background-color: var(--primary-green);
@@ -93,7 +91,7 @@ footer {
   padding: 15px;
   text-align: center;
   margin-top: auto;
-  position:sticky;
+  position: sticky;
   top: 100vh;
 }
 
@@ -172,6 +170,7 @@ button {
 hr {
   width: 100%;
   color: lightgray;
+}
 /* -- Form Components (Campsite Matcher, Activity Planner) -- */
 .question-number {
   color: white;
@@ -220,59 +219,56 @@ hr {
 }
 
 @media screen and (max-width: 900px) {
-
-    .page-content {
-        width: 90%;
-    }
+  .page-content {
+    width: 90%;
   }
+}
 
 @media screen and (max-width: 600px) {
+  .page-content {
+    width: 95%;
+  }
 
-   .page-content {
-        width: 95%;
-    }
+  header {
+    padding: 15px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
 
-    header {
-        padding: 15px;
-        grid-template-columns: 1fr;
-        justify-items:center;
-    }
+  .navbar {
+    display: block;
+    margin: 10px;
+    grid-column-start: 1;
+    text-align: center;
+  }
 
-    .navbar {
-        display: block;
-        margin: 10px;
-        grid-column-start: 1;
-        text-align:center;
-    }
+  nav a {
+    display: block;
+    padding: 5px;
+  }
 
-    nav a {
-        display:block;
-        padding: 5px;
-    }
+  .page-content {
+    width: 95%;
+  }
 
-    .page-content {
-        width: 95%;
-    }
+  .container {
+    padding: 10px;
+  }
 
-    .container {
-        padding: 10px;
-    }
+  .form-set {
+    float: none;
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
 
-    .form-set {
-        float: none;
-        margin-right: 0;
-        margin-bottom: 15px;
-    }
+  .form-set input {
+    width: 100%;
+    box-sizing: border-box;
+  }
 
-    .form-set input {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    #title {
-      display: block;
-      grid-column-start:1;
-      text-align:center;      
-    }
-
+  #title {
+    display: block;
+    grid-column-start: 1;
+    text-align: center;
+  }
 }
