@@ -68,24 +68,28 @@
     
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1032px) {
 
     .index-container {
         grid-template-columns: 1fr 1fr;
         padding: 15px;
+        display: block;
+
     }
 
     .index-container video {
-        width: 90%;
+        width:90%;
+        margin-left: 50px;
+
     }
 
     .contents {
-        width: 40%;
+        width: 80%;
         margin: 10px;
     }
 
 }
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
 
     .camp-header,
     .index-contents {
@@ -107,6 +111,7 @@
         grid-column: 1;
         width: 100%;
         justify-self: center;
+        margin:auto;
     }
 
     .contents {
