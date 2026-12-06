@@ -17,6 +17,7 @@
 .about-item {
     margin-bottom: 10px;
     overflow: hidden;
+    line-height: 30px;
 }
 
 @media screen and (max-width: 900px) {
