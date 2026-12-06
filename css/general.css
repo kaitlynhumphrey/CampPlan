@@ -153,6 +153,11 @@ button {
   cursor: pointer;
 }
 
+button:hover {
+  color:black;
+  background-color:lightgrey;
+}
+
 .link-btn {
   padding: 0.5rem 0;
 
