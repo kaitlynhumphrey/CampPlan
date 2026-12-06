@@ -10,8 +10,6 @@
     text-align:center;
     height:100%;
     padding: 60px;
-    border: 1px solid black;
-    margin-top: 20px;
     box-sizing:border-box;
     
 }
@@ -22,6 +20,7 @@
     background-position: center;
     background-repeat: no-repeat;
     color:white;
+    font-size: 1.3rem;
 }
 
 .index-container {
@@ -33,18 +32,21 @@
 }
 
 .index-container video {
-    width: 60%;
-    padding: 10px;
+    width: 70%;
+    margin-left: 60px;
     grid-column-start: 2;
     height: auto;
     border:none;
     aspect-ratio: 16/9;
-    justify-self: end;
+    justify-self: center;
 }
 
 .items {
     grid-column-start:1;
     justify-self: center;
+    text-align: center;
+    line-height: 30px;
+
 }
 
 .contents {
