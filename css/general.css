@@ -153,6 +153,11 @@ button {
   cursor: pointer;
 }
 
+button:hover {
+  color:black;
+  background-color:lightgrey;
+}
+
 .link-btn {
   padding: 0.5rem 0;
 
@@ -218,13 +223,24 @@ hr {
   width: 100%;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1032px) {
   .page-content {
     width: 90%;
   }
+
+  nav li {
+    padding:20px;
+    font-size: 1.5rem
+  }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
+
+  nav li {
+    padding: 0;
+
+  }
+
   .page-content {
     width: 95%;
   }

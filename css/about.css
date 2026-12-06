@@ -17,18 +17,22 @@
 .about-item {
     margin-bottom: 10px;
     overflow: hidden;
+    line-height: 30px;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1032px) {
 
 
     .company-image {
         max-width: 400px;
+        display: block;
+        float:none;
+        margin:auto;
     }
 
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
 
 
     .company-image {

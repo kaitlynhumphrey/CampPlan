@@ -14,16 +14,21 @@ input[type="submit"]{
  }
 
  /* Tablet screens */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1032px) {
 
     .form-set {
         margin-right: 20px;
     }
 
+    .form-set input {
+        width: 100%;
+        box-sizing: border-box;
+
+    }
 }
 
 /* Mobile screens */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
 
     .question {
         padding: 10px;

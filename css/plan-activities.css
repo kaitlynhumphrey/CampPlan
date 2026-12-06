@@ -61,7 +61,7 @@ fieldset{
 }
 
 /* Tablet screens */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1032px) {
 
 
     .campsite-image {
@@ -75,7 +75,7 @@ fieldset{
 }
 
 /* Mobile screens */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
 
 
     .container {
@@ -102,9 +102,8 @@ fieldset{
     }
 
     .activity-table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
+        width: 100%;
+        
     }
 
 
