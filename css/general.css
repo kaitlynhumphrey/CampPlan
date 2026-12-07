@@ -171,6 +171,10 @@ button {
   text-decoration-thickness: 2px;
 }
 
+.link-btn:hover{
+  color: var(--primary-green);
+}
+
 .collapsible-list:not(.expanded) > *:nth-child(n + 4) {
   display: none;
 }

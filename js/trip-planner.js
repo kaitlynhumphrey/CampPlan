@@ -59,6 +59,8 @@ function createParkCard(park) {
 
   // Park Add Button Functionality 
   button.addEventListener("click", () => {
+    const audio = new Audio("audio/mixkit-typewriter-soft-click-1125.wav")
+    audio.play()
     const depart = prompt("Please enter the name of your place of departure");
     addToOverview(park.parkName,depart,park.parkName);
 });
@@ -136,7 +138,7 @@ function addToOverview(parkNameText, arrivalText, departureText){
   const arrival = document.createElement("span");
   const departure = document.createElement("span");
   const remove = document.createElement("button")
-  //set their contents 
+  //Set their contents 
   parkName.innerText = parkNameText;
   //is this jank... yes... Stop being so judgemental :P
   arrival.innerText = String(arrivalText + " --> ");
