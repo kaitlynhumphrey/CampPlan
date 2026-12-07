@@ -246,7 +246,25 @@ legend {
     overflow-wrap: anywhere;
   }
 
-  .grid-col-2 {
+    .grid-col-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Add to Trip button */
+  .park-info > .add-trip-btn {
+      background-color: var(--primary-green);
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--border-radius-medium);
+      font-size: 15px;
+      width: 100%;
+      margin-top: 15px;
+      cursor: pointer;
+  }
+
+  .park-info > .add-trip-btn:hover {
+      background-color: var(--text-green);
+      color: white;
   }
 }

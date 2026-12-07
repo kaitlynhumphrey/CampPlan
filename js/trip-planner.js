@@ -1,4 +1,5 @@
 'use strict';
+let selectedCampgrounds = [];
 // Requires js/parks-api.js to be loaded first
 
 function searchCampsites() {
@@ -10,8 +11,10 @@ function searchCampsites() {
     document.querySelectorAll('.activity-filter input:checked'),
   ).map((el) => el.value);
 
-  const query = new Query([], activityFilters, facilityFilters, null, 10);
-  loadParks(query);
+  let region = document.getElementById("region").value;
+
+  const query = new Query([], activityFilters, facilityFilters, null, 100);
+  loadParks(query, region);
 }
 
 //--------------------------------------
@@ -59,8 +62,128 @@ function createParkCard(park) {
     );
   }
 
-  card.appendChild(parkInfo);
-  return card;
+  
+let addButton = document.createElement("button");
+addButton.type = "button";
+addButton.textContent = "Add to Trip";
+addButton.classList.add("add-trip-btn");
+
+addButton.onclick = function() {
+    addCampground(park);
+};
+
+parkInfo.appendChild(addButton);
+
+card.appendChild(parkInfo);
+return card;
+}
+
+
+function addCampground(park) {
+    let arrival = document.getElementById("arriveDate").value;
+    let departure = document.getElementById("departDate").value;
+
+    if (arrival === "" || departure === "") {
+        alert("Please select arrival and departure dates.");
+        return;
+    }
+
+    if (departure <= arrival) {
+        alert("Departure must be after arrival.");
+        return;
+    }
+
+   
+    let campground = {
+        name: park.parkName,
+        image: park.parkPhotos[0] || "",
+        arrival: arrival,
+        departure: departure,
+        activities: []
+    };
+
+    selectedCampgrounds.push(campground);
+    displayTrip();
+}
+
+
+function displayTrip() {
+    let stops = document.getElementById("selectedStops");
+
+    stops.innerHTML = "";
+
+    if (selectedCampgrounds.length === 0) {
+        stops.innerHTML = "<p>No campgrounds added yet.</p>";
+    }
+
+    for (let i = 0; i < selectedCampgrounds.length; i++) {
+        let campground = selectedCampgrounds[i];
+
+        stops.innerHTML += `
+            <article class="stop-container">
+                <span class="stop-number">${i + 1}</span>
+                <h3>${campground.name}</h3>
+                <p>Arrive: ${campground.arrival}</p>
+                <p>Depart: ${campground.departure}</p>
+                <button type="button" class="link-btn"
+                    onclick="removeCampground(${i})">
+                    Remove
+                </button>
+            </article>
+        `;
+    }
+}
+
+function removeCampground(index) {
+    selectedCampgrounds.splice(index, 1);
+    displayTrip();
+}
+
+
+function saveTrip() {
+    if (selectedCampgrounds.length === 0) {
+        alert("Please add at least one campground.");
+        return;
+    }
+
+    let tripName = prompt("Enter a name for your trip:");
+
+    if (tripName === null || tripName.trim() === "") {
+        return;
+    }
+
+    let startDate = selectedCampgrounds[0].arrival;
+    let endDate = selectedCampgrounds[0].departure;
+
+  
+    for (let i = 0; i < selectedCampgrounds.length; i++) {
+        if (selectedCampgrounds[i].arrival < startDate) {
+            startDate = selectedCampgrounds[i].arrival;
+        }
+
+        if (selectedCampgrounds[i].departure > endDate) {
+            endDate = selectedCampgrounds[i].departure;
+        }
+    }
+
+  
+    let trip = {
+        name: tripName,
+        startDate: startDate,
+        endDate: endDate,
+        campgrounds: selectedCampgrounds
+    };
+
+  
+    let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
+
+   
+    savedTrips.push(trip);
+
+    localStorage.setItem("savedTrips", JSON.stringify(savedTrips));
+
+  
+    window.location.href = "saved-plans.html";
 }
 
 //--------------------------------------
@@ -119,19 +242,40 @@ function createListItem(textContent) {
 //  Fetches parks and renders them into #parksGrid.
 //  filters: { campingTypes: [], facilities: [], activities: [] }
 //--------------------------------------
-async function loadParks(query) {
+async function loadParks(query, region) {
   const parksGrid = document.getElementById('parksGrid');
   const api = new ApiInterace();
 
   try {
     const parks = await api.fetchSites(query.query, query.variables);
 
-    console.log(parks);
+    let results = [];
 
-    // '...' is spread operator, it unpacks array elements
-    parksGrid.replaceChildren(...parks.map(createParkCard));
+    for (let i = 0; i < parks.length; i++) {
+      let park = parks[i];
+
+      if (region === "" ||
+          (park.region &&
+           park.region.toLowerCase().includes(region.toLowerCase()))) {
+        results.push(park);
+      }
+    }
+
+    parksGrid.innerHTML = "";
+
+   
+    for (let i = 0; i < results.length; i++) {
+      parksGrid.appendChild(createParkCard(results[i]));
+    }
+
+  
+    if (results.length === 0) {
+      parksGrid.innerHTML = "<p>No matching campgrounds found.</p>";
+    }
+
   } catch (err) {
     console.error("Couldn't load parks:", err);
+    parksGrid.innerHTML = "<p>Unable to load campgrounds.</p>";
   }
 }
 

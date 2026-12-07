@@ -23,9 +23,7 @@ if (savedTrips.length === 0) {
 
             tripHTML += `
                 <h4>Campground: ${campground.name}</h4>
-                <div class="campground-image">
-                    Campground Image
-                </div>
+                <img class="campground-image" src="${campground.image}" alt="${campground.name}">
                 <p>Arrive: ${campground.arrival}</p>
                 <p>Depart: ${campground.departure}</p>
 
@@ -41,7 +39,14 @@ if (savedTrips.length === 0) {
                         <th>End</th>
                     </tr>
             `;
-
+            // Display a message if there are no planned activities
+        if (!campground.activities || campground.activities.length === 0) {
+            tripHTML += `
+                <tr>
+                    <td colspan="4">No activities planned yet.</td>
+                </tr>
+            `;
+        }
             for (let k = 0; k < (campground.activities || []).length; k++) {
                 let activity = campground.activities[k];
 
