@@ -1,0 +1,43 @@
+/*------------------------------------------------------------
+  Styling for components of CampsiteMatcher.html
+----------------------------------------------------------*/
+
+input[type="submit"]{
+    display:block;
+    margin-bottom: 100px;
+    margin: auto auto 100px auto;
+   
+  
+}
+ fieldset {
+  border: none;
+ }
+
+ /* Tablet screens */
+@media screen and (max-width: 900px) {
+
+    .form-set {
+        margin-right: 20px;
+    }
+
+}
+
+/* Mobile screens */
+@media screen and (max-width: 600px) {
+
+    .question {
+        padding: 10px;
+    }
+
+
+    .form-set input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .submit {
+        margin-bottom: 40px;
+    }
+
+}
+

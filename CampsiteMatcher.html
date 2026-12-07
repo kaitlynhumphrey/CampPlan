@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Campsite Matcher</title>
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/campsite-matcher.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" id="homeLink" tabindex="1">
+        <img
+          src="icons/camp_plan_icon.svg"
+          alt="Camp Plan - Home"
+          width="64"
+          height="64"
+        />
+        <h1 id="title">Camp Plan</h1>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li class="navbar"><a href="index.html">Home</a></li>
+          <li class="navbar"><a href="Campsite-About.html">About</a></li>
+          <li class="navbar">
+            <a href="CampsiteMatcher.html">Campsite Matcher</a>
+          </li>
+          <li class="navbar">
+            <a href="plan-activites.html">Activity Planner</a>
+          </li>
+          <li class="navbar"><a href="trip-planner.html">Trip Planner</a></li>
+          <li class="navbar"><a href="saved-plans.html">Saved Plans</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2 class="page-title">Plan Your Trip</h2>
+
+      <div class="container page-content">
+        <form id="campsite-form" action="#" method="post">
+          <fieldset>
+            <div>
+              <p class="question-number">1</p>
+              <p class="question-label">Question</p>
+              <h2 class="field-title">Question Title</h2>
+              <p>Details</p>
+            </div>
+
+            <div class="question">
+              <legend><h3>Answer</h3></legend>
+
+              <div class="form-set">
+                <label for="field1">Field 1</label>
+                <input type="text" id="field1" name="field1" />
+              </div>
+
+              <div class="form-set">
+                <label for="field2">Field 2</label>
+                <input type="text" id="field2" name="field2" />
+              </div>
+            </div>
+          </fieldset>
+
+          <hr />
+          <fieldset>
+            <div class="field-title">
+              <p class="question-number">2</p>
+              <p class="question-label">Question</p>
+              <h2 class="field-title">Question Title</h2>
+              <p>Details</p>
+            </div>
+
+            <div class="question">
+              <legend><h3>Answer</h3></legend>
+
+              <div class="form-set">
+                <label for="field3">Field 1</label>
+                <input type="text" id="field3" name="field3" />
+              </div>
+
+              <div class="form-set">
+                <label for="field4">Field 2</label>
+                <input type="text" id="field4" name="field4" />
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <input type="submit" form="campsite-form" value="Submit" />
+    </main>
+
+    <footer>
+      <p>contact information</p>
+      <p>copyright</p>
+    </footer>
+  </body>
+</html>

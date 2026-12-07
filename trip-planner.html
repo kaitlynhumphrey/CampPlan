@@ -1,57 +1,112 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- 
-      Uncomment line below to test API functionality.
-      Generally, you should leave it commented so we don't make unnecessary queries.
-      -->
-    <!--<script src="js/parks-api.js"></script>-->
-    <link rel="stylesheet" href="css/trip-planner.css" />
+    <meta charset="UTF-8" />
+    <title>Trip Planner - Camp Plan</title>
     <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/trip-planner.css" />
   </head>
   <body>
-    <h1>Plan Your Trip</h1>
+    <header>
+      <a href="index.html" id="homeLink" tabindex="1">
+        <img
+          src="icons/camp_plan_icon.svg"
+          alt="Camp Plan - Home"
+          width="64"
+          height="64"
+        />
+        <h1 id="title">Camp Plan</h1>
+      </a>
+      <nav>
+        <ul>
+          <li class="navbar"><a href="index.html">Home</a></li>
+          <li class="navbar"><a href="Campsite-About.html">About</a></li>
+          <li class="navbar">
+            <a href="CampsiteMatcher.html">Campsite Matcher</a>
+          </li>
+          <li class="navbar">
+            <a href="plan-activites.html">Activity Planner</a>
+          </li>
+          <li class="navbar"><a href="trip-planner.html">Trip Planner</a></li>
+          <li class="navbar"><a href="saved-plans.html">Saved Plans</a></li>
+        </ul>
+      </nav>
+    </header>
+    <h2 class="page-title">Plan Your Trip</h2>
     <div id="tripPlannerGrid">
-      <aside id="searchMenu" class="container">
+      <!-- Search Menu Sidebar -->
+      <aside id="searchMenu">
         <h2>Search & Filter</h2>
-        <form>
-          <label>Start Date</label>
-          <input type="date" />
+        <form class="grid-col-1" id="searchForm">
+          <div class="stacked-field">
+            <label for="region">Region</label>
+            <input type="text" id="region" />
+          </div>
+
+          <div class="grid-col-2">
+            <div class="stacked-field">
+              <label for="arriveDate">Arrive</label>
+              <input type="date" id="arriveDate" />
+            </div>
+            <div class="stacked-field">
+              <label for="departDate">Depart</label>
+              <input type="date" id="departDate" />
+            </div>
+          </div>
+
+          <button id="searchBtn" type="submit">Search</button>
+
+          <hr />
+
+          <h3 class="filter-heading">Filters</h3>
+
+          <fieldset class="filter">
+            <legend>Facilities</legend>
+            <div
+              id="facilitiesList"
+              class="checkbox-list collapsible-list"
+            ></div>
+            <button class="link-btn collapse-toggle" type="button">
+              Show More
+            </button>
+          </fieldset>
+
+          <fieldset class="filter">
+            <legend>Activities</legend>
+            <div
+              id="activitiesList"
+              class="checkbox-list collapsible-list"
+            ></div>
+            <button class="link-btn collapse-toggle" type="button">
+              Show More
+            </button>
+          </fieldset>
         </form>
       </aside>
-      <main id="parksGrid">
-        <!-- Hardcoded park cards so we don't make unnecessary queries on each refresh -->
-        <article class="park-card container">
-          <h2 class="park-name">
-            Anhluut'ukwsim Lax̱mihl Angwinga'asanakwhl Nisga'a [a.k.a. Nisga'a
-            Memorial Lava Bed Park]
-          </h2>
-          <img
-            src="https://nrs.objectstore.gov.bc.ca/kuwyyf/Anhluut_ukwsim_Laxmihl_Angwinga_asanskwhl_Nisga_a_Park_a_k_a_Nisga_a_Memorial_Lava_Bed_Park_386_gal_RS_33682_f5e9b1bf00.jpg"
-          />
-        </article>
-        <article class="park-card container">
-          <h2 class="park-name">
-            Anhluut'ukwsim Lax̱mihl Angwinga'asanakwhl Nisga'a [a.k.a. Nisga'a
-            Memorial Lava Bed Park]
-          </h2>
-          <img
-            src="https://nrs.objectstore.gov.bc.ca/kuwyyf/Anhluut_ukwsim_Laxmihl_Angwinga_asanskwhl_Nisga_a_Park_a_k_a_Nisga_a_Memorial_Lava_Bed_Park_386_gal_RS_33682_f5e9b1bf00.jpg"
-          />
-        </article>
-        <article class="park-card container">
-          <h2 class="park-name">
-            Anhluut'ukwsim Lax̱mihl Angwinga'asanakwhl Nisga'a [a.k.a. Nisga'a
-            Memorial Lava Bed Park]
-          </h2>
-          <img
-            src="https://nrs.objectstore.gov.bc.ca/kuwyyf/Anhluut_ukwsim_Laxmihl_Angwinga_asanskwhl_Nisga_a_Park_a_k_a_Nisga_a_Memorial_Lava_Bed_Park_386_gal_RS_33682_f5e9b1bf00.jpg"
-          />
-        </article>
-      </main>
-      <section id="tripOverview" class="container">
+
+      <!-- Search Results -->
+      <main id="parksGrid"></main>
+
+      <!-- Trip Overview Sidebar -->
+      <section id="tripOverview">
         <h2>Trip Overview</h2>
+        <article class="stop-container">
+          <span class="stop-number">1</span>
+          <span class="arrival">Arrive</span>
+          <span class="arrow"> ---- </span>
+          <span class="depart">Depart</span>
+          <h3 class="park-name">
+            Anhluut'ukwsim Lax̱mihl Angwinga'asanakwhl Nisga'a [a.k.a. Nisga'a
+            Memorial Lava Bed Park]
+          </h3>
+          <p>Some details here</p>
+          <button type="button" class="link-btn">Remove</button>
+        </article>
       </section>
     </div>
+
+    <script src="js/parks-api.js" defer></script>
+    <script src="js/trip-planner.js" defer></script>
+    <script src="js/list-filters.js" defer></script>
   </body>
 </html>
