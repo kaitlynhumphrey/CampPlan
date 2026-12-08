@@ -15,8 +15,16 @@ if (savedTrips.length === 0) {
             <article class="saved-trip">
                 <h3>${trip.name}</h3>
                 <p>${trip.startDate} - ${trip.endDate}</p>
-                <button type="button">Edit Plan</button>
-        `;
+                <button type="button" class="edit-plan-btn"
+                    onclick="editPlan(${i})">
+                     Edit Plan
+                </button>
+
+                <button type="button" class="delete-plan-btn"
+                    onclick="deletePlan(${i})">
+                Delete Plan
+                </button>
+                `;
 
         for (let j = 0; j < (trip.campgrounds || []).length; j++) {
             let campground = trip.campgrounds[j];
@@ -39,7 +47,7 @@ if (savedTrips.length === 0) {
                         <th>End</th>
                     </tr>
             `;
-            // Display a message if there are no planned activities
+            
         if (!campground.activities || campground.activities.length === 0) {
             tripHTML += `
                 <tr>
@@ -68,4 +76,37 @@ if (savedTrips.length === 0) {
 
         savedPlansSection.innerHTML += tripHTML;
     }
+
+
+}
+
+// Delete an individual saved plan
+function deletePlan(index) {
+    if (confirm("Are you sure you want to delete this plan?")) {
+        savedTrips.splice(index, 1);
+
+        localStorage.setItem("savedTrips", JSON.stringify(savedTrips));
+
+        window.location.reload();
+    }
+}
+
+// Delete all saved plans
+function clearAllPlans() {
+    if (savedTrips.length === 0) {
+        alert("There are no saved plans to clear.");
+        return;
+    }
+
+    if (confirm("Are you sure you want to delete all saved plans?")) {
+        localStorage.removeItem("savedTrips");
+
+        window.location.reload();
+    }
+}
+
+function editPlan(index) {
+    localStorage.setItem("editingTripIndex", index);
+
+    window.location.href = "trip-planner.html";
 }

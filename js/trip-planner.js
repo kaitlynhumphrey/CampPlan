@@ -1,5 +1,24 @@
 'use strict';
+
 let selectedCampgrounds = [];
+let editingTripIndex = localStorage.getItem("editingTripIndex");
+let existingTripName = "";
+
+function loadSavedTrip() {
+    if (editingTripIndex !== null) {
+        let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
+        let trip = savedTrips[editingTripIndex];
+
+        if (trip) {
+            selectedCampgrounds = trip.campgrounds;
+            existingTripName = trip.name;
+
+            displayTrip();
+        }
+
+        localStorage.removeItem("editingTripIndex");
+    }
+}
 // Requires js/parks-api.js to be loaded first
 
 function searchCampsites() {
@@ -126,6 +145,10 @@ function displayTrip() {
                 <p>Arrive: ${campground.arrival}</p>
                 <p>Depart: ${campground.departure}</p>
                 <button type="button" class="link-btn"
+                  onclick="editDates(${i})">
+                    Edit Dates
+                </button>
+                <button type="button" class="link-btn"
                     onclick="removeCampground(${i})">
                     Remove
                 </button>
@@ -178,7 +201,12 @@ function saveTrip() {
     let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
 
    
-    savedTrips.push(trip);
+    
+  if (editingTripIndex !== null && savedTrips[editingTripIndex]) {
+      savedTrips[editingTripIndex] = trip;
+  }   else {
+      savedTrips.push(trip);
+  }
 
     localStorage.setItem("savedTrips", JSON.stringify(savedTrips));
 
@@ -279,6 +307,7 @@ async function loadParks(query, region) {
   }
 }
 
+loadSavedTrip();
 searchCampsites();
 
 const form = document.getElementById('searchForm');
@@ -287,3 +316,39 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   searchCampsites();
 });
+
+
+function clearFilters() {
+    document.getElementById("region").value = "";
+
+    let checkboxes = document.querySelectorAll(".checkbox-item input");
+
+    for (let i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = false;
+    }
+
+    searchCampsites();
+}
+
+
+function editDates(index) {
+    let campground = selectedCampgrounds[index];
+
+    let arrival = document.getElementById("arriveDate").value;
+    let departure = document.getElementById("departDate").value;
+
+    if (arrival === "" || departure === "") {
+        alert("Please select new arrival and departure dates.");
+        return;
+    }
+
+    if (departure <= arrival) {
+        alert("Departure must be after arrival.");
+        return;
+    }
+
+    campground.arrival = arrival;
+    campground.departure = departure;
+
+    displayTrip();
+}
