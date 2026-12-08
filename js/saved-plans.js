@@ -2,7 +2,6 @@
 "use strict";
 
 let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
-
 let savedPlansSection = document.getElementById("savedPlans");
 
 if (savedTrips.length === 0) {
