@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Plan Activities</title>
-    <link rel="stylesheet" href="css/general.css" />
-    <link rel="stylesheet" href="css/plan-activities.css" />
+    <link rel="stylesheet" href="css/general.css"/>
+    <link rel="stylesheet" href="css/plan-activities.css"/>
+    <script src="js/plan-activities.js" defer></script>
   </head>
-  <script src="js/plan-activities.js"></script>
   <body>
     <header>
       <a href="index.html" id="homeLink" tabindex="1">
@@ -38,11 +36,10 @@
     </header>
 
     
-
     <main>
 
     <h2 class="page-title">Activities</h2>
-
+<!-- 
     <div class="page-content">
       <div class="container">
         <img class="campsite-image" src="#" alt="Campground Image" />
@@ -76,7 +73,7 @@
         </tr>
       </tbody>
   </table>
-      </div>
+      </div> -->
 
       <div class="container">
         <img class="campsite-image" src="#" alt="Campground Image" />
@@ -98,18 +95,12 @@
         <h3>Add an Activity</h3>
 
         <div class="form-set">
-            <label for="field1">Activity</label>
-        <input type="text" id="field1" name="field1"
-            list="activityList" required>
+            <label for="field">Plan</label>
+            <select name="planList" id="planList"></select>
 
-        <datalist id="activityList">
-          <option value="Hiking">
-          <option value="Swimming">
-          <option value="Fishing">
-          <option value="Cycling">
-          <option value="Canoeing">
-      </datalist>
-    </div>
+            <label for="field1">Activity</label>
+            <select name="activityList" id="activityList"></select>
+        </div>
 
     <div class="form-set">
       <label for="field2">Date</label>
@@ -139,7 +130,6 @@
         <button id="save-button" type="button">Save Plan</button>
       </div>
     </div>
-
     </main>
 
     <footer>
