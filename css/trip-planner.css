@@ -195,3 +195,82 @@ legend {
   padding: 0.5rem 0.75rem;
   font-weight: bold;
 }
+
+@media screen and (max-width: 1032px) {
+  #tripPlannerGrid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-medium);
+  }
+
+  #searchMenu {
+    padding: 2.5rem;
+    
+  }
+
+  #parksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  #tripOverview {
+    grid-column: 1;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  .park-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .grid-col-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  #tripPlannerGrid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-medium);
+  }
+
+  #searchMenu {
+    padding: 0.5rem;
+  }
+
+  #parksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  #tripOverview {
+    grid-column: 1;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  .park-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+    .grid-col-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add to Trip button */
+  .park-info > .add-trip-btn {
+      background-color: var(--primary-green);
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--border-radius-medium);
+      font-size: 15px;
+      width: 100%;
+      margin-top: 15px;
+      cursor: pointer;
+  }
+
+  .park-info > .add-trip-btn:hover {
+      background-color: var(--text-green);
+      color: white;
+  }
+

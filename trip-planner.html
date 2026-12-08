@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trip Planner - Camp Plan</title>
     <link rel="stylesheet" href="css/general.css" />
     <link rel="stylesheet" href="css/trip-planner.css" />
@@ -17,7 +18,7 @@
         />
         <h1 id="title">Camp Plan</h1>
       </a>
-      <nav>
+      <nav aria-label="Main navigation">
         <ul>
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
@@ -85,25 +86,26 @@
       </aside>
 
       <!-- Search Results -->
-      <main id="parksGrid"></main>
+      <main id="parksGrid"  aria-label="Park search results"></main>
 
       <!-- Trip Overview Sidebar -->
       <section id="tripOverview">
-        <h2>Trip Overview</h2>
-        <article class="stop-container">
-          <span class="stop-number">1</span>
-          <span class="arrival">Arrive</span>
-          <span class="arrow"> ---- </span>
-          <span class="depart">Depart</span>
-          <h3 class="park-name">
-            Anhluut'ukwsim Lax̱mihl Angwinga'asanakwhl Nisga'a [a.k.a. Nisga'a
-            Memorial Lava Bed Park]
-          </h3>
-          <p>Some details here</p>
-          <button type="button" class="link-btn">Remove</button>
-        </article>
-      </section>
+      <h2>Trip Overview</h2>
+
+      <div id="selectedStops">
+          <p>No campgrounds added yet.</p>
+      </div>
+
+      <button type="button" onclick="saveTrip()">
+          Save Plan
+      </button>
+    </section>
+
     </div>
+     <footer>
+      <p>contact information</p>
+      <p>&copy; 2026 Camp Plan</p>
+    </footer>
 
     <script src="js/parks-api.js" defer></script>
     <script src="js/trip-planner.js" defer></script>
