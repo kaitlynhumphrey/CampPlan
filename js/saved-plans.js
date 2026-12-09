@@ -18,6 +18,7 @@ function renderSavedTrips() {
             <article class="saved-trip">
                 <h3>${trip.name}</h3>
                 <p>${trip.startDate} - ${trip.endDate}</p>
+                <p class="trip-countdown" id="countdown-${i}"></p>
 
                 <button type="button" class="edit-plan-btn"
                     onclick="editPlan(${i})">
@@ -119,4 +120,36 @@ function editPlan(index) {
     window.location.href = "trip-planner.html";
 }
 
+
+function updateCountdown() {
+    let now = new Date();
+
+    for (let i = 0; i < savedTrips.length; i++) {
+        let trip = savedTrips[i];
+        let start = new Date(trip.startDate + "T00:00:00");
+        let end = new Date(trip.endDate + "T23:59:59");
+
+        let countdown = document.getElementById("countdown-" + i);
+        let difference = start - now;
+
+        if (now > end) {
+            countdown.textContent = "This trip has ended.";
+        } else if (difference <= 0) {
+            countdown.textContent = "Your camping trip has started!";
+        } else {
+            let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            let hours = Math.floor(difference / (1000 * 60 * 60)) % 24;
+            let minutes = Math.floor(difference / (1000 * 60)) % 60;
+            let seconds = Math.floor(difference / 1000) % 60;
+
+            countdown.textContent = "Trip starts in: " +
+                days + "d " + hours + "h " +
+                minutes + "m " + seconds + "s";
+        }
+    }
+}
+
 renderSavedTrips();
+updateCountdown();
+
+setInterval(updateCountdown, 1000);

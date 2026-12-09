@@ -296,3 +296,51 @@ hr {
     text-align: center;
   }
 }
+
+nav a:link {
+    color: white;
+}
+
+nav a:visited {
+    color: white;
+}
+
+nav a:active {
+    color: var(--secondary-sand);
+}
+
+nav a:focus {
+    outline: 2px solid white;
+}
+
+
+footer a {
+    color: white;
+}
+
+footer p:first-of-type {
+    font-weight: bold;
+}
+
+footer p:last-of-type {
+    font-size: 0.85rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary-green);
+    background-color: hsla(90, 25%, 95%, 0.8);
+}
+
+button {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+input:focus:invalid {
+    border: 2px solid red;
+}
+
+input:focus:valid {
+    border: 2px solid var(--primary-green);
+}
