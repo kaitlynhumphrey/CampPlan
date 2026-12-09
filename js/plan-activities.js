@@ -1,13 +1,16 @@
 "use strict";
 
+//makes instances of all the input fields 
 const planList = document.getElementById("planList");
 const campgroundList = document.getElementById("campGroundSelect");
 const activityList = document.getElementById("activityList");
 const addActivityButton = document.getElementById("addActButton");
 const activityRows = document.getElementById("activityRows");
 
+//make a list of all of the saved trips 
 let listOfPlans = JSON.parse(localStorage.getItem("savedTrips")) || [];
 
+//populating the plan select tag
 for (let i = 0; i < listOfPlans.length; i++) {
     const newOption = document.createElement("option");
     newOption.textContent = listOfPlans[i].name;
@@ -15,23 +18,29 @@ for (let i = 0; i < listOfPlans.length; i++) {
     planList.appendChild(newOption);
 }
 
+//add the event listeners to PLan and Campground select and the add button 
 planList.addEventListener("change", onPlanSelect);
 campgroundList.addEventListener("change", onCampgroundSelect);
 addActivityButton.addEventListener("click", addActivity);
 
+//running plan select by default to fill out the campground select 
 if (listOfPlans.length > 0) {
     onPlanSelect();
 }
 
 function onPlanSelect() {
+    //clear the campground select each time a new plan is selected 
     campgroundList.innerHTML = "";
     activityList.innerHTML = "";
 
+    //grab the current selected plan 
     const selectedPlan = listOfPlans[planList.value];
     if (!selectedPlan) return;
 
+    //grab a list of its campgrounds
     const campgrounds = selectedPlan.campgrounds || [];
 
+    //populate the camp ground select tag
     campgrounds.forEach((campground, index) => {
         const newOption = document.createElement("option");
         newOption.textContent = campground.name;
@@ -39,20 +48,25 @@ function onPlanSelect() {
         campgroundList.appendChild(newOption);
     });
 
+    //if there are campground select one by default to popualte the activites select element
     if (campgrounds.length > 0) {
         onCampgroundSelect();
     }
 }
 
 function onCampgroundSelect() {
+    //clear the activity select element
     activityList.innerHTML = "";
 
+    //get the select plan, if there is none then return out
     const selectedPlan = listOfPlans[planList.value];
     if (!selectedPlan) return;
 
+    //get the current campground, if there is none then return out
     const campground = (selectedPlan.campgrounds || [])[campgroundList.value];
     if (!campground) return;
 
+    //populate activty select element with activiteis from selected campground
     (campground.activities || []).forEach(activity => {
         const newOption = document.createElement("option");
         newOption.textContent = activity;

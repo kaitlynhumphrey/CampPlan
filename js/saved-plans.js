@@ -3,11 +3,15 @@
 
 let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
 let savedPlansSection = document.getElementById("savedPlans");
-console.log(savedTrips)
 
-if (savedTrips.length === 0) {
-    savedPlansSection.innerHTML = "<p>You have no saved plans yet.</p>";
-} else {
+function renderSavedTrips() {
+    savedPlansSection.innerHTML = "";
+
+    if (savedTrips.length === 0) {
+        savedPlansSection.innerHTML = "<p>You have no saved plans yet.</p>";
+        return;
+    }
+
     for (let i = 0; i < savedTrips.length; i++) {
         let trip = savedTrips[i];
 
@@ -16,6 +20,7 @@ if (savedTrips.length === 0) {
                 <h3>${trip.name}</h3>
                 <p>${trip.startDate} - ${trip.endDate}</p>
                 <button type="button">Edit Plan</button>
+                <button type="button" class="remove-plan" data-plan-index="${i}">Remove Plan</button>
         `;
 
         for (let j = 0; j < (trip.campgrounds || []).length; j++) {
@@ -69,3 +74,18 @@ if (savedTrips.length === 0) {
         savedPlansSection.innerHTML += tripHTML;
     }
 }
+
+savedPlansSection.addEventListener("click", function (event) {
+    let removeButton = event.target.closest(".remove-plan");
+    if (!removeButton) {
+        return;
+    }
+
+    let planIndex = Number(removeButton.dataset.planIndex);
+    savedTrips.splice(planIndex, 1);
+    localStorage.setItem("savedTrips", JSON.stringify(savedTrips));
+    alert("Plan removed successfully.");
+    renderSavedTrips();
+});
+
+renderSavedTrips();
