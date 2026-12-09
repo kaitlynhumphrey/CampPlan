@@ -4,11 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Campsite Planner Home Page</title>
+    <meta name="description" content="Plan your camping trips in British Columbia, discover campgrounds, schedule activities and save your camping itinerary." />
+
+    <meta name="keywords" content="camping, British Columbia, campgrounds, trip planner, outdoor activities" />
+
+    <meta name="author" content="Camp Plan Team" />
+
+    <title>Interactive Campsite Planner - Home Page | Camp Plan</title>
+
     <link rel="stylesheet" href="css/general.css" />
     <script src="js/nav.js" defer></script>
     <link rel="stylesheet" href="css/index.css" />
-  </head>
+
+    <link rel="canonical" href="https://kaitlynhumphrey.github.io/CampPlan/index.html" />
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Camp Plan - Home",
+        "description": "Camp Plan is an interactive campsite planning website. Match with or search for campsites in British Columbia, plan your activities, and save your perfect itinerary.",
+        "url": "https://kaitlynhumphrey.github.io/CampPlan/index.html"
+    }
+    </script>
+</head>
 
   <body>
     <header>
@@ -62,7 +81,7 @@
           </p>
         </div>
 
-        <video autoplay muted loop playsinline>
+        <video autoplay muted loop playsinline controls>
           <source src="videos/forest.mp4" type="video/mp4" />
         </video>
       </div>
@@ -107,8 +126,27 @@
     </main>
 
     <footer>
-      <p>contact information</p>
-      <p>&copy; 2026 Camp Plan</p>
-    </footer>
+    <p>Contact Us</p>
+
+    <p>
+        For inquiries, visit our
+        <a href="Campsite-About.html">About Page</a>.
+    </p>
+
+    <p>&copy; 2026 Camp Plan</p>
+
+    <p id="lastUpdated"></p>
+
+    <p>
+        <a href="https://bcparks.ca/" target="_blank">BC Parks</a>
+        |
+        <a href="https://www.hellobc.com/" target="_blank">Explore British Columbia</a>
+    </p>
+</footer>
+
+  <script>
+    document.getElementById("lastUpdated").textContent =
+        "Last updated: " + document.lastModified;
+  </script>
   </body>
 </html>
