@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plan Activities</title>
-    <link rel="stylesheet" href="css/general.css"/>
+    <link rel="stylesheet" href="css/general.css" />
     <script src="js/nav.js" defer></script>
-    <link rel="stylesheet" href="css/plan-activities.css"/>
+    <link rel="stylesheet" href="css/plan-activities.css" />
     <script src="js/plan-activities.js" defer></script>
   </head>
   <body>
@@ -37,7 +37,7 @@
             <a href="CampsiteMatcher.html">Campsite Matcher</a>
           </li>
           <li class="navbar">
-            <a href="plan-activites.html">Activity Planner</a>
+            <a href="plan-activites.html" class="current">Activity Planner</a>
           </li>
           <li class="navbar"><a href="trip-planner.html">Trip Planner</a></li>
           <li class="navbar"><a href="saved-plans.html">Saved Plans</a></li>
@@ -45,97 +45,110 @@
       </nav>
     </header>
 
-    
     <main>
+      <h2 class="page-title">Activities</h2>
 
-    <h2 class="page-title">Activities</h2>
+      <div class="page-content">
+        <div class="container">
+          <img
+            id="campsiteImagePreview"
+            class="campsite-image"
+            src="#"
+            alt="Campground Image"
+          />
 
-    <div class="page-content">
-      <div class="container">
-        <img id="campsiteImagePreview" class="campsite-image" src="#" alt="Campground Image" />
+          <div class="itinerary-item">
+            <p id="campgroundNumberPreview" class="question-number">1</p>
+            <p id="campgroundDatesPreview" class="question-label">
+              Arrive - Depart
+            </p>
+            <h3 id="campgroundNamePreview" class="field-title">Campground</h3>
+            <p id="campgroundDetailsPreview">Stay details</p>
+          </div>
 
-        <div class="itinerary-item">
-          <p id="campgroundNumberPreview" class="question-number">1</p>
-          <p id="campgroundDatesPreview" class="question-label">Arrive - Depart</p>
-          <h3 id="campgroundNamePreview" class="field-title">Campground</h3>
-          <p id="campgroundDetailsPreview">Stay details</p>
+          <table class="activity-table">
+            <caption class="activity-caption">
+              Planned Activities
+            </caption>
+
+            <tr>
+              <th>Activity</th>
+              <th>Date</th>
+              <th>Start</th>
+              <th>End</th>
+            </tr>
+
+            <tbody id="activityRows">
+              <tr>
+                <td colspan="4">No activities planned yet.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <table class="activity-table">
-    <caption class="activity-caption">
-        Planned Activities
-    </caption>
+        <div class="container">
+          <img
+            id="selectedCampsiteImage"
+            class="campsite-image"
+            src="#"
+            alt="Campground Image"
+          />
 
-    <tr>
-        <th>Activity</th>
-        <th>Date</th>
-        <th>Start</th>
-        <th>End</th>
-    </tr>
-
-    <tbody id="activityRows">
-        <tr>
-            <td colspan="4">No activities planned yet.</td>
-        </tr>
-      </tbody>
-  </table>
-      </div>
-
-      <div class="container">
-        <img id="selectedCampsiteImage" class="campsite-image" src="#" alt="Campground Image" />
-
-        <div class="itinerary-item">
-          <p id="selectedCampgroundNumber" class="question-number">1</p>
-          <p id="selectedCampgroundDates" class="question-label">Arrive - Depart</p>
-          <h3 id="selectedCampgroundName" class="field-title">Campground</h3>
-          <p id="selectedCampgroundDetails">Details</p>
-        </div>
-
-        <form action="#" method="post">
-
-        <fieldset class="question">
-        <h3>Add an Activity</h3>
-
-        <div class="activity-fields">
-          <div class="form-set">
-            <label for="planList">Plan</label>
-            <select name="planList" id="planList"></select>
+          <div class="itinerary-item">
+            <p id="selectedCampgroundNumber" class="question-number">1</p>
+            <p id="selectedCampgroundDates" class="question-label">
+              Arrive - Depart
+            </p>
+            <h3 id="selectedCampgroundName" class="field-title">Campground</h3>
+            <p id="selectedCampgroundDetails">Details</p>
           </div>
 
-          <div class="form-set">
-            <label for="campGroundSelect">Campground</label>
-            <select name="campGroundSelect" id="campGroundSelect"></select>
-          </div>
+          <form action="#" method="post">
+            <fieldset class="question">
+              <h3>Add an Activity</h3>
 
-          <div class="form-set">
-            <label for="activityList">Activity</label>
-            <select name="activityList" id="activityList"></select>
-          </div>
+              <div class="activity-fields">
+                <div class="form-set">
+                  <label for="planList">Plan</label>
+                  <select name="planList" id="planList"></select>
+                </div>
 
-          <div class="form-set">
-            <label for="field2">Date</label>
-            <input type="date" id="field2" name="field2" required>
-          </div>
+                <div class="form-set">
+                  <label for="campGroundSelect">Campground</label>
+                  <select
+                    name="campGroundSelect"
+                    id="campGroundSelect"
+                  ></select>
+                </div>
 
-          <div class="form-set">
-            <label for="field3">Start Time</label>
-            <input type="time" id="field3" name="field3" required>
-          </div>
+                <div class="form-set">
+                  <label for="activityList">Activity</label>
+                  <select name="activityList" id="activityList"></select>
+                </div>
 
-          <div class="form-set">
-            <label for="field4">End Time</label>
-            <input type="time" id="field4" name="field4" required>
-          </div>
-        </div>
+                <div class="form-set">
+                  <label for="field2">Date</label>
+                  <input type="date" id="field2" name="field2" required />
+                </div>
+
+                <div class="form-set">
+                  <label for="field3">Start Time</label>
+                  <input type="time" id="field3" name="field3" required />
+                </div>
+
+                <div class="form-set">
+                  <label for="field4">End Time</label>
+                  <input type="time" id="field4" name="field4" required />
+                </div>
+              </div>
 
               <div class="activity-button2">
                 <button type="button" id="addActButton">Add Activity</button>
               </div>
-        </fieldset>
-        </form>
+            </fieldset>
+          </form>
+        </div>
       </div>
-
-    </div>
     </main>
 
     <footer>
