@@ -3,12 +3,13 @@
 ----------------------------------------------------------*/
 
 .campsite-image {
-    width: 100%;
+    width: 10%;
     max-width: 300px;
     height: auto;
     max-height: 200px;
     float: left;
     margin-bottom:20px;
+    border-radius: 3%;
 }
 
 .itinerary-item {
@@ -60,6 +61,41 @@ fieldset{
     border:none;
 }
 
+.activity-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.activity-fields .form-set {
+    float: none;
+    margin: 0;
+    padding: 0;
+    width: 150px;
+}
+
+.activity-fields .form-set:first-child {
+    width: 180px;
+}
+
+.activity-fields .form-set:nth-child(2) {
+    width: 180px;
+}
+
+.activity-fields .form-set:nth-child(3) {
+    width: 180px;
+}
+
+.activity-fields select,
+.activity-fields input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 10px;
+    font: inherit;
+}
+
 /* Tablet screens */
 @media screen and (max-width: 1032px) {
 
@@ -109,6 +145,17 @@ fieldset{
 
     .activity-button2 {
         margin-top: 20px;
+    }
+
+    .activity-fields {
+        gap: 12px;
+    }
+
+    .activity-fields .form-set,
+    .activity-fields .form-set:first-child,
+    .activity-fields .form-set:nth-child(2),
+    .activity-fields .form-set:nth-child(3) {
+        width: 100%;
     }
 
     .action-buttons {

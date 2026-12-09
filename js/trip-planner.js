@@ -117,7 +117,12 @@ function addCampground(park) {
         image: park.parkPhotos[0] || "",
         arrival: arrival,
         departure: departure,
-        activities: park.activityTypes
+        activities: park.activityTypes,
+        savedActivities: [{
+          startDate:"",
+          endDate:"",
+          activityName:""
+        }]
     };
 
     selectedCampgrounds.push(campground);

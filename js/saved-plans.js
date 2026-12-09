@@ -40,15 +40,15 @@ if (savedTrips.length === 0) {
                     </tr>
             `;
             // Display a message if there are no planned activities
-        if (!campground.activities || campground.activities.length === 0) {
+        if (!campground.savedActivities || campground.savedActivities.length === 0) {
             tripHTML += `
                 <tr>
                     <td colspan="4">No activities planned yet.</td>
                 </tr>
             `;
         }
-            for (let k = 0; k < (campground.activities || []).length; k++) {
-                let activity = campground.activities[k];
+            for (let k = 0; k < (campground.savedActivities || []).length; k++) {
+                let activity = campground.savedActivities[k];
 
                 tripHTML += `
                     <tr>
