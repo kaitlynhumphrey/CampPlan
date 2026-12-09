@@ -50,7 +50,9 @@
 }
 
 .contents {
-    border:1px solid black;
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-large);
+    box-shadow: 1px 1px 2px var(--box-shadow-light);
     width:30%;
     text-align: center;
     display: inline-block;
@@ -58,8 +60,6 @@
     margin-right: 25px;
     overflow: hidden;
     color: black;
-
-
 }
 
 .index-image {

@@ -168,6 +168,10 @@ button:hover {
   text-decoration-thickness: 2px;
 }
 
+.link-btn:hover{
+  color: var(--primary-green);
+}
+
 .collapsible-list:not(.expanded) > *:nth-child(n + 4) {
   display: none;
 }
@@ -218,7 +222,7 @@ hr {
   padding-bottom: 5px;
 }
 
-.form-set input {
+.form-set {
   padding: 10px;
   width: 100%;
 }
@@ -272,15 +276,19 @@ hr {
   }
 
   .form-set {
-    float: none;
-    margin-right: 0;
-    margin-bottom: 15px;
-  }
+  float: left;
+  margin-right: 50px;
+}
 
-  .form-set input {
-    width: 100%;
-    box-sizing: border-box;
-  }
+.form-set label {
+  display: block;
+  padding-bottom: 5px;
+}
+
+.form-set input {
+  padding: 10px;
+  width: 100%;
+}
 
   #title {
     display: block;

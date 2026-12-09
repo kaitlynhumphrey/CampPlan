@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Plan Activities</title>
-    <link rel="stylesheet" href="css/general.css" />
-    <link rel="stylesheet" href="css/plan-activities.css" />
+    <link rel="stylesheet" href="css/general.css"/>
+    <link rel="stylesheet" href="css/plan-activities.css"/>
+    <script src="js/plan-activities.js" defer></script>
   </head>
-  <script src="js/plan-activities.js"></script>
   <body>
     <header>
       <a href="index.html" id="homeLink" tabindex="1">
@@ -38,24 +36,19 @@
     </header>
 
     
-
     <main>
 
     <h2 class="page-title">Activities</h2>
 
     <div class="page-content">
       <div class="container">
-        <img class="campsite-image" src="#" alt="Campground Image" />
+        <img id="campsiteImagePreview" class="campsite-image" src="#" alt="Campground Image" />
 
         <div class="itinerary-item">
-          <p class="question-number">1</p>
-          <p class="question-label">Arrive - Depart</p>
-          <h3 class="field-title">Campground</h3>
-          <p>Details</p>
-        </div>
-
-        <div class="activity-button">
-          <button type="button">Add Activity</button>
+          <p id="campgroundNumberPreview" class="question-number">1</p>
+          <p id="campgroundDatesPreview" class="question-label">Arrive - Depart</p>
+          <h3 id="campgroundNamePreview" class="field-title">Campground</h3>
+          <p id="campgroundDetailsPreview">Stay details</p>
         </div>
 
         <table class="activity-table">
@@ -79,17 +72,13 @@
       </div>
 
       <div class="container">
-        <img class="campsite-image" src="#" alt="Campground Image" />
+        <img id="selectedCampsiteImage" class="campsite-image" src="#" alt="Campground Image" />
 
         <div class="itinerary-item">
-          <p class="question-number">1</p>
-          <p class="question-label">Arrive - Depart</p>
-          <h3 class="field-title">Campground</h3>
-          <p>Details</p>
-        </div>
-
-        <div class="activity-button">
-          <button type="button">Add Activity</button>
+          <p id="selectedCampgroundNumber" class="question-number">1</p>
+          <p id="selectedCampgroundDates" class="question-label">Arrive - Depart</p>
+          <h3 id="selectedCampgroundName" class="field-title">Campground</h3>
+          <p id="selectedCampgroundDetails">Details</p>
         </div>
 
         <form action="#" method="post">
@@ -97,49 +86,46 @@
         <fieldset class="question">
         <h3>Add an Activity</h3>
 
-        <div class="form-set">
-            <label for="field1">Activity</label>
-        <input type="text" id="field1" name="field1"
-            list="activityList" required>
+        <div class="activity-fields">
+          <div class="form-set">
+            <label for="planList">Plan</label>
+            <select name="planList" id="planList"></select>
+          </div>
 
-        <datalist id="activityList">
-          <option value="Hiking">
-          <option value="Swimming">
-          <option value="Fishing">
-          <option value="Cycling">
-          <option value="Canoeing">
-      </datalist>
-    </div>
+          <div class="form-set">
+            <label for="campGroundSelect">Campground</label>
+            <select name="campGroundSelect" id="campGroundSelect"></select>
+          </div>
 
-    <div class="form-set">
-      <label for="field2">Date</label>
-      <input type="date" id="field2" name="field2" required>
-    </div>
+          <div class="form-set">
+            <label for="activityList">Activity</label>
+            <select name="activityList" id="activityList"></select>
+          </div>
 
-    <div class="form-set">
-      <label for="field3">Start Time</label>
-      <input type="time" id="field3" name="field3" required>
-  </div>
+          <div class="form-set">
+            <label for="field2">Date</label>
+            <input type="date" id="field2" name="field2" required>
+          </div>
 
-  <div class="form-set">
-      <label for="field4">End Time</label>
-      <input type="time" id="field4" name="field4" required>
-  </div>
+          <div class="form-set">
+            <label for="field3">Start Time</label>
+            <input type="time" id="field3" name="field3" required>
+          </div>
+
+          <div class="form-set">
+            <label for="field4">End Time</label>
+            <input type="time" id="field4" name="field4" required>
+          </div>
+        </div>
 
               <div class="activity-button2">
-                <button type="button" onclick="addActivity()">Add Activity</button>
+                <button type="button" id="addActButton">Add Activity</button>
               </div>
-          
+        </fieldset>
         </form>
       </div>
 
-      <div class="action-buttons">
-        <button id="back-button" type="button" >Go Back</button>
-
-        <button id="save-button" type="button">Save Plan</button>
-      </div>
     </div>
-
     </main>
 
     <footer>

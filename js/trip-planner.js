@@ -55,6 +55,10 @@ function createParkCard(park) {
   // Park Info container
   const parkInfo = document.createElement('div');
   parkInfo.classList.add('park-info');
+  
+  //Button Div
+  const buttonDiv = document.createElement('div');
+
 
   // Park Name
   const title = document.createElement('h3');
@@ -68,6 +72,20 @@ function createParkCard(park) {
   location.classList.add('location');
   location.textContent = park.region;
   parkInfo.appendChild(location);
+
+  // Park Add Button
+  const button = document.createElement("button");
+  button.innerText = "Add"
+  button.className = "addButton"
+  buttonDiv.appendChild(button);
+
+  // Park Add Button Functionality 
+  button.addEventListener("click", () => {
+    const audio = new Audio("audio/mixkit-typewriter-soft-click-1125.wav")
+    audio.play()
+    const depart = prompt("Please enter the name of your place of departure");
+    addToOverview(park.parkName,depart,park.parkName);
+});
 
   // Park facilities & activities
   if (park.facilityTypes.length) {
@@ -118,7 +136,8 @@ function addCampground(park) {
         image: park.parkPhotos[0] || "",
         arrival: arrival,
         departure: departure,
-        activities: []
+        activities: park.activityTypes,
+        savedActivities: []
     };
 
     selectedCampgrounds.push(campground);
@@ -258,6 +277,42 @@ function createAttributeGroup(label, items, modifierClass) {
 
   group.appendChild(list);
   return group;
+}
+
+
+function addToOverview(parkNameText, arrivalText, departureText){
+  const tripOverview = document.getElementById("tripOverview");
+  const stopContainer = document.createElement("article");
+  stopContainer.className = "stop-container"
+  //Define elements for the article  
+  const parkName = document.createElement("h3");
+  const arrival = document.createElement("span");
+  const departure = document.createElement("span");
+  const remove = document.createElement("button")
+  //Set their contents 
+  parkName.innerText = parkNameText;
+  //is this jank... yes... Stop being so judgemental :P
+  arrival.innerText = String(arrivalText + " --> ");
+  departure.innerText = departureText;
+  remove.innerText = "Remove"
+  //set their class
+  parkName.className = "park-name";
+  arrival.className = "arrival";
+  departure.className = "depart";
+  remove.className = "link-btn"
+  remove.type = "button"
+  //Add functionality to remove button
+  remove.addEventListener("click", ()=>{
+    stopContainer.remove()
+  });
+  //add them to the article 
+  stopContainer.appendChild(parkName);
+  stopContainer.appendChild(arrival);
+  stopContainer.appendChild(departure);
+  stopContainer.appendChild(remove)
+  //add the article to the section
+  tripOverview.appendChild(stopContainer);
+
 }
 
 function createListItem(textContent) {

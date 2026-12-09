@@ -190,6 +190,7 @@ legend {
   cursor: pointer;
 }
 
+
 .park-attributes-list li.more button:hover {
   border-style: solid;
 }
@@ -208,6 +209,11 @@ legend {
   border: 2px solid var(--border-light);
   border-radius: var(--border-radius-small);
   padding: var(--gap-medium) var(--gap-xsmall);
+  text-align: left;
+}
+
+.stop-container .link-btn {
+  display: block;
 }
 
 .stop-number {
@@ -297,6 +303,7 @@ legend {
       color: white;
   }
 
+
   #searchBtn,
 #tripOverview > button {
   background-color: var(--primary-green);
@@ -338,4 +345,5 @@ legend {
         order: 3;
     }
 }
+
 

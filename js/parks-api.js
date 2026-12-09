@@ -33,6 +33,7 @@ class ApiInterace {
 
     const jason = await res.json();
     var siteList = [];
+    console.log(jason)
 
     // populate siteList with campsites and return siteList
     jason.data.protectedAreas.forEach((object) => {
