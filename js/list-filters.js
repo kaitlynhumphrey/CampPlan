@@ -38,6 +38,19 @@ const ACTIVITIES = {
   'disc-golf': 'Disc golf',
 };
 
+const campingTypes = [
+  'Wilderness camping',
+  'Backcountry camping',
+  'Marine-accessible camping',
+  'Hut',
+  'Group camping',
+  'Cabins and huts',
+  'RV-accessible camping',
+  'Yurt',
+  'Walk-in camping',
+  'Winter camping',
+];
+
 function createCheckbox(name, textContent) {
   let label = document.createElement('label');
   label.classList.add('checkbox-item');
@@ -78,16 +91,21 @@ function initCollapsibleLists(maxVisible = 3) {
   });
 }
 
+// Only build the filter lists on pages that have them (e.g. trip-planner.html).
+// Other pages, like CampsiteMatcher.html, just use the lookup tables above.
 let facilitiesList = document.getElementById('facilitiesList');
-createCheckboxList(facilitiesList, 'facilitiesList', FACILITIES);
-[...facilitiesList.children].forEach((child) => {
-  child.classList.add('facility-filter');
-});
-
 let activitiesList = document.getElementById('activitiesList');
-createCheckboxList(activitiesList, 'activitiesList', ACTIVITIES);
-[...activitiesList.children].forEach((child) => {
-  child.classList.add('activity-filter');
-});
 
-initCollapsibleLists();
+if (facilitiesList && activitiesList) {
+  createCheckboxList(facilitiesList, 'facilitiesList', FACILITIES);
+  [...facilitiesList.children].forEach((child) => {
+    child.classList.add('facility-filter');
+  });
+
+  createCheckboxList(activitiesList, 'activitiesList', ACTIVITIES);
+  [...activitiesList.children].forEach((child) => {
+    child.classList.add('activity-filter');
+  });
+
+  initCollapsibleLists();
+}

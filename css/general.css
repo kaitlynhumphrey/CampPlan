@@ -192,7 +192,8 @@ hr {
 }
 
 .question {
-  border: 1px solid black;
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-medium);
   margin-bottom: 20px;
   padding: 20px;
   overflow: auto;
@@ -206,6 +207,7 @@ hr {
 .field-title {
   margin-bottom: 0px;
   margin-top: 0;
+  font-family: 'ShantellSans';
 }
 
 .form-set {

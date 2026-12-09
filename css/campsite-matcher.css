@@ -2,47 +2,244 @@
   Styling for components of CampsiteMatcher.html
 ----------------------------------------------------------*/
 
-input[type="submit"]{
-    display:block;
-    margin-bottom: 100px;
-    margin: auto auto 100px auto;
-   
-  
+@import url(variables.css);
+
+.matcher-intro {
+  margin-top: 0;
+  font-size: 1.1rem;
+  text-align: center;
 }
- fieldset {
+
+/* -- Questions -- */
+fieldset {
   border: none;
- }
+}
 
- /* Tablet screens */
-@media screen and (max-width: 1032px) {
+/* Float the legend so it sits inside the bordered box instead of on the border */
+.question legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--gap-xsmall);
 
-    .form-set {
-        margin-right: 20px;
-    }
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xsmall);
+}
 
-    .form-set input {
-        width: 100%;
-        box-sizing: border-box;
+.question legend + * {
+  clear: both;
+}
 
-    }
+.question .field-title {
+  font-size: 1.25rem;
+  color: var(--primary-green);
+}
+
+.question-number {
+  flex-shrink: 0;
+  border-radius: var(--border-radius-small);
+}
+
+.question-details {
+  margin: 0 0 var(--gap-medium);
+  color: var(--primary-gray);
+}
+
+/* -- Image Answer Cards -- */
+.image-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--gap-medium);
+}
+
+.image-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  border: 2px solid var(--border-light);
+  border-radius: var(--border-radius-large);
+  background-color: white;
+
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.image-choice:hover {
+  border-color: var(--secondary-green);
+  transform: translateY(-2px);
+}
+
+/* Hide the radio/checkbox visually, but keep it usable with a keyboard */
+.image-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.image-choice img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+
+  /* Shown behind the alt text if an image is missing */
+  background-color: var(--secondary-sand);
+  color: var(--text-brown);
+  font-size: 0.85rem;
+}
+
+.image-choice span {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--gap-small);
+  font-weight: bold;
+  text-align: center;
+}
+
+.image-choice:has(input:checked) {
+  border-color: var(--primary-green);
+  background-color: var(--secondary-green);
+  color: var(--text-green);
+}
+
+/* Checkmark badge on selected cards */
+.image-choice:has(input:checked)::after {
+  content: '✓';
+  position: absolute;
+  top: var(--gap-xsmall);
+  right: var(--gap-xsmall);
+
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+
+  border-radius: 999px;
+  background-color: var(--primary-green);
+  color: white;
+  font-weight: bold;
+}
+
+.image-choice:has(input:focus-visible) {
+  outline: 3px solid var(--secondary-orange);
+  outline-offset: 2px;
+}
+
+/* -- Checkbox List -- */
+.checkbox-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-small);
+}
+
+.checkbox-item input {
+  margin-right: 8px;
+}
+
+/* -- Form Buttons -- */
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-large);
+}
+
+#matchBtn {
+  padding: 12px 24px;
+  font-size: 1rem;
+
+  background-color: var(--primary-green);
+  color: white;
+}
+
+#matchBtn:hover {
+  background-color: var(--text-green);
+  color: white;
+}
+
+/* -- Match Results -- */
+#matchResults {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--gap-large);
+}
+
+.match-card.container {
+  padding: 0;
+  overflow: hidden;
+}
+
+.match-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.match-info {
+  padding: 0 1rem 1rem;
+}
+
+.match-name {
+  font-size: 1.25rem;
+  margin: var(--gap-medium) 0 0.25rem;
+}
+
+.match-region {
+  margin: 0;
+  color: var(--primary-gray);
+}
+
+.match-heading {
+  margin: var(--gap-medium) 0 0.25rem;
+
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--primary-gray);
+}
+
+.match-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+
+  background-color: var(--secondary-green);
+  color: var(--text-green);
 }
 
 /* Mobile screens */
 @media screen and (max-width: 700px) {
+  .question {
+    padding: 10px;
+  }
 
-    .question {
-        padding: 10px;
-    }
+  .image-choices {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-xsmall);
+  }
 
-
-    .form-set input {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .submit {
-        margin-bottom: 40px;
-    }
-
+  .image-choice span {
+    font-size: 0.9rem;
+  }
 }
-
