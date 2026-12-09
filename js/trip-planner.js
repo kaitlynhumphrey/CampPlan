@@ -11,9 +11,9 @@ function searchCampsites() {
     document.querySelectorAll('.activity-filter input:checked'),
   ).map((el) => el.value);
 
-  let region = document.getElementById("region").value;
+  let region = document.getElementById('region').value;
 
-  const query = new Query([], activityFilters, facilityFilters, null, 100);
+  const query = new Query([], activityFilters, facilityFilters, null, 20);
   loadParks(query, region);
 }
 
@@ -36,10 +36,9 @@ function createParkCard(park) {
   // Park Info container
   const parkInfo = document.createElement('div');
   parkInfo.classList.add('park-info');
-  
+
   //Button Div
   const buttonDiv = document.createElement('div');
-
 
   // Park Name
   const title = document.createElement('h3');
@@ -55,18 +54,18 @@ function createParkCard(park) {
   parkInfo.appendChild(location);
 
   // Park Add Button
-  const button = document.createElement("button");
-  button.innerText = "Add"
-  button.className = "addButton"
+  const button = document.createElement('button');
+  button.innerText = 'Add';
+  button.className = 'addButton';
   buttonDiv.appendChild(button);
 
-  // Park Add Button Functionality 
-  button.addEventListener("click", () => {
-    const audio = new Audio("audio/mixkit-typewriter-soft-click-1125.wav")
-    audio.play()
-    const depart = prompt("Please enter the name of your place of departure");
-    addToOverview(park.parkName,depart,park.parkName);
-});
+  // Park Add Button Functionality
+  button.addEventListener('click', () => {
+    const audio = new Audio('audio/mixkit-typewriter-soft-click-1125.wav');
+    audio.play();
+    const depart = prompt('Please enter the name of your place of departure');
+    addToOverview(park.parkName, depart, park.parkName);
+  });
 
   // Park facilities & activities
   if (park.facilityTypes.length) {
@@ -80,69 +79,67 @@ function createParkCard(park) {
     );
   }
 
-  
-let addButton = document.createElement("button");
-addButton.type = "button";
-addButton.textContent = "Add to Trip";
-addButton.classList.add("add-trip-btn");
+  let addButton = document.createElement('button');
+  addButton.type = 'button';
+  addButton.textContent = 'Add to Trip';
+  addButton.classList.add('add-trip-btn');
 
-addButton.onclick = function() {
+  addButton.onclick = function () {
     addCampground(park);
-};
+  };
 
-parkInfo.appendChild(addButton);
+  parkInfo.appendChild(addButton);
 
-card.appendChild(parkInfo);
-return card;
+  card.appendChild(parkInfo);
+  return card;
 }
-
 
 function addCampground(park) {
-    let arrival = document.getElementById("arriveDate").value;
-    let departure = document.getElementById("departDate").value;
+  let arrival = document.getElementById('arriveDate').value;
+  let departure = document.getElementById('departDate').value;
 
-    if (arrival === "" || departure === "") {
-        alert("Please select arrival and departure dates.");
-        return;
-    }
+  if (arrival === '' || departure === '') {
+    alert('Please select arrival and departure dates.');
+    return;
+  }
 
-    if (departure <= arrival) {
-        alert("Departure must be after arrival.");
-        return;
-    }
+  if (departure <= arrival) {
+    alert('Departure must be after arrival.');
+    return;
+  }
 
-   
-    let campground = {
-        name: park.parkName,
-        image: park.parkPhotos[0] || "",
-        arrival: arrival,
-        departure: departure,
-        activities: park.activityTypes,
-        savedActivities: [{
-          startDate:"",
-          endDate:"",
-          activityName:""
-        }]
-    };
+  let campground = {
+    name: park.parkName,
+    image: park.parkPhotos[0] || '',
+    arrival: arrival,
+    departure: departure,
+    activities: park.activityTypes,
+    savedActivities: [
+      {
+        startDate: '',
+        endDate: '',
+        activityName: '',
+      },
+    ],
+  };
 
-    selectedCampgrounds.push(campground);
-    displayTrip();
+  selectedCampgrounds.push(campground);
+  displayTrip();
 }
 
-
 function displayTrip() {
-    let stops = document.getElementById("selectedStops");
+  let stops = document.getElementById('selectedStops');
 
-    stops.innerHTML = "";
+  stops.innerHTML = '';
 
-    if (selectedCampgrounds.length === 0) {
-        stops.innerHTML = "<p>No campgrounds added yet.</p>";
-    }
+  if (selectedCampgrounds.length === 0) {
+    stops.innerHTML = '<p>No campgrounds added yet.</p>';
+  }
 
-    for (let i = 0; i < selectedCampgrounds.length; i++) {
-        let campground = selectedCampgrounds[i];
+  for (let i = 0; i < selectedCampgrounds.length; i++) {
+    let campground = selectedCampgrounds[i];
 
-        stops.innerHTML += `
+    stops.innerHTML += `
             <article class="stop-container">
                 <span class="stop-number">${i + 1}</span>
                 <h3>${campground.name}</h3>
@@ -154,59 +151,53 @@ function displayTrip() {
                 </button>
             </article>
         `;
-    }
+  }
 }
 
 function removeCampground(index) {
-    selectedCampgrounds.splice(index, 1);
-    displayTrip();
+  selectedCampgrounds.splice(index, 1);
+  displayTrip();
 }
 
-
 function saveTrip() {
-    if (selectedCampgrounds.length === 0) {
-        alert("Please add at least one campground.");
-        return;
+  if (selectedCampgrounds.length === 0) {
+    alert('Please add at least one campground.');
+    return;
+  }
+
+  let tripName = prompt('Enter a name for your trip:');
+
+  if (tripName === null || tripName.trim() === '') {
+    return;
+  }
+
+  let startDate = selectedCampgrounds[0].arrival;
+  let endDate = selectedCampgrounds[0].departure;
+
+  for (let i = 0; i < selectedCampgrounds.length; i++) {
+    if (selectedCampgrounds[i].arrival < startDate) {
+      startDate = selectedCampgrounds[i].arrival;
     }
 
-    let tripName = prompt("Enter a name for your trip:");
-
-    if (tripName === null || tripName.trim() === "") {
-        return;
+    if (selectedCampgrounds[i].departure > endDate) {
+      endDate = selectedCampgrounds[i].departure;
     }
+  }
 
-    let startDate = selectedCampgrounds[0].arrival;
-    let endDate = selectedCampgrounds[0].departure;
+  let trip = {
+    name: tripName,
+    startDate: startDate,
+    endDate: endDate,
+    campgrounds: selectedCampgrounds,
+  };
 
-  
-    for (let i = 0; i < selectedCampgrounds.length; i++) {
-        if (selectedCampgrounds[i].arrival < startDate) {
-            startDate = selectedCampgrounds[i].arrival;
-        }
+  let savedTrips = JSON.parse(localStorage.getItem('savedTrips')) || [];
 
-        if (selectedCampgrounds[i].departure > endDate) {
-            endDate = selectedCampgrounds[i].departure;
-        }
-    }
+  savedTrips.push(trip);
 
-  
-    let trip = {
-        name: tripName,
-        startDate: startDate,
-        endDate: endDate,
-        campgrounds: selectedCampgrounds
-    };
+  localStorage.setItem('savedTrips', JSON.stringify(savedTrips));
 
-  
-    let savedTrips = JSON.parse(localStorage.getItem("savedTrips")) || [];
-
-   
-    savedTrips.push(trip);
-
-    localStorage.setItem("savedTrips", JSON.stringify(savedTrips));
-
-  
-    window.location.href = "saved-plans.html";
+  window.location.href = 'saved-plans.html';
 }
 
 //--------------------------------------
@@ -255,40 +246,38 @@ function createAttributeGroup(label, items, modifierClass) {
   return group;
 }
 
-
-function addToOverview(parkNameText, arrivalText, departureText){
-  const tripOverview = document.getElementById("tripOverview");
-  const stopContainer = document.createElement("article");
-  stopContainer.className = "stop-container"
-  //Define elements for the article  
-  const parkName = document.createElement("h3");
-  const arrival = document.createElement("span");
-  const departure = document.createElement("span");
-  const remove = document.createElement("button")
-  //Set their contents 
+function addToOverview(parkNameText, arrivalText, departureText) {
+  const tripOverview = document.getElementById('tripOverview');
+  const stopContainer = document.createElement('article');
+  stopContainer.className = 'stop-container';
+  //Define elements for the article
+  const parkName = document.createElement('h3');
+  const arrival = document.createElement('span');
+  const departure = document.createElement('span');
+  const remove = document.createElement('button');
+  //Set their contents
   parkName.innerText = parkNameText;
   //is this jank... yes... Stop being so judgemental :P
-  arrival.innerText = String(arrivalText + " --> ");
+  arrival.innerText = String(arrivalText + ' --> ');
   departure.innerText = departureText;
-  remove.innerText = "Remove"
+  remove.innerText = 'Remove';
   //set their class
-  parkName.className = "park-name";
-  arrival.className = "arrival";
-  departure.className = "depart";
-  remove.className = "link-btn"
-  remove.type = "button"
+  parkName.className = 'park-name';
+  arrival.className = 'arrival';
+  departure.className = 'depart';
+  remove.className = 'link-btn';
+  remove.type = 'button';
   //Add functionality to remove button
-  remove.addEventListener("click", ()=>{
-    stopContainer.remove()
+  remove.addEventListener('click', () => {
+    stopContainer.remove();
   });
-  //add them to the article 
+  //add them to the article
   stopContainer.appendChild(parkName);
   stopContainer.appendChild(arrival);
   stopContainer.appendChild(departure);
-  stopContainer.appendChild(remove)
+  stopContainer.appendChild(remove);
   //add the article to the section
   tripOverview.appendChild(stopContainer);
-
 }
 
 function createListItem(textContent) {
@@ -313,28 +302,27 @@ async function loadParks(query, region) {
     for (let i = 0; i < parks.length; i++) {
       let park = parks[i];
 
-      if (region === "" ||
-          (park.region &&
-           park.region.toLowerCase().includes(region.toLowerCase()))) {
+      if (
+        region === '' ||
+        (park.region &&
+          park.region.toLowerCase().includes(region.toLowerCase()))
+      ) {
         results.push(park);
       }
     }
 
-    parksGrid.innerHTML = "";
+    parksGrid.innerHTML = '';
 
-   
     for (let i = 0; i < results.length; i++) {
       parksGrid.appendChild(createParkCard(results[i]));
     }
 
-  
     if (results.length === 0) {
-      parksGrid.innerHTML = "<p>No matching campgrounds found.</p>";
+      parksGrid.innerHTML = '<p>No matching campgrounds found.</p>';
     }
-
   } catch (err) {
     console.error("Couldn't load parks:", err);
-    parksGrid.innerHTML = "<p>Unable to load campgrounds.</p>";
+    parksGrid.innerHTML = '<p>Unable to load campgrounds.</p>';
   }
 }
 
