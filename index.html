@@ -6,6 +6,7 @@
 
     <title>Campsite Planner Home Page</title>
     <link rel="stylesheet" href="css/general.css" />
+    <script src="js/nav.js" defer></script>
     <link rel="stylesheet" href="css/index.css" />
   </head>
 
@@ -21,8 +22,17 @@
         <h1 id="title">Camp Plan</h1>
       </a>
       <nav aria-label="Main navigation">
-        <ul>
-          <li class="navbar"><a href="index.html">Home</a></li>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Open navigation menu"
+        >
+          <img src="icons/hamburger-menu.svg" alt="" width="32" height="32" />
+        </button>
+        <ul id="navLinks">
+          <li class="navbar"><a href="index.html" class="current">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
           <li class="navbar">
             <a href="CampsiteMatcher.html">Campsite Matcher</a>

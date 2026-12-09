@@ -25,9 +25,10 @@ h2 {
 }
 
 /* -- Header -- */
+
 header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 
   background-color: var(--primary-green);
@@ -44,22 +45,18 @@ header {
   gap: var(--gap-medium);
   width: fit-content;
 
+  text-wrap-mode: nowrap;
   text-decoration: none;
   color: white;
 }
 
 #title {
-  grid-column-start: 1;
   margin: 0;
   font-size: 1.5rem;
   font-weight: bold;
 
   color: inherit;
   font-family: 'ShantellSans';
-}
-
-nav {
-  grid-column-start: 2;
 }
 
 nav ul {
@@ -71,17 +68,51 @@ nav ul {
 .navbar {
   display: inline-block;
   margin: 0;
-  margin-left: 20px;
 }
 
 nav a {
   color: white;
-  margin: 10px;
+  margin: var(--gap-xsmall);
+  padding: var(--gap-xsmall) var(--gap-small);
+  border-radius: var(--border-radius-small);
+
+  font-size: large;
   text-decoration: none;
+}
+
+nav a.current {
+  background-color: var(--text-green);
+}
+
+nav a:active {
+  background-color: var(--secondary-green);
+  color: black;
 }
 
 nav a:hover {
   text-decoration: underline;
+}
+
+/* Hamburger Button (shown on tablet & mobile) */
+.menu-toggle {
+  display: none;
+  padding: var(--gap-xsmall);
+
+  background-color: transparent;
+  border-radius: var(--border-radius-small);
+}
+
+.menu-toggle:active {
+  color: var(--primary-light);
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded='true'] {
+  background-color: var(--text-green);
+}
+
+.menu-toggle img {
+  display: block;
 }
 
 /* -- Footer -- */
@@ -154,8 +185,8 @@ button {
 }
 
 button:hover {
-  color:black;
-  background-color:lightgrey;
+  color: black;
+  background-color: lightgrey;
 }
 
 .link-btn {
@@ -168,7 +199,7 @@ button:hover {
   text-decoration-thickness: 2px;
 }
 
-.link-btn:hover{
+.link-btn:hover {
   color: var(--primary-green);
 }
 
@@ -235,42 +266,67 @@ hr {
   }
 
   nav li {
-    padding:20px;
-    font-size: 1.5rem
+    font-size: 1.5rem;
+  }
+
+  header {
+    position: relative; /* anchors the dropdown menu */
+    grid-template-columns: 1fr auto;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Dropdown Nav Links */
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding-bottom: var(--gap-small);
+  }
+
+  nav ul.open {
+    display: block;
+    background-color: white;
+    border: 2px solid var(--border-light);
+    border-radius: 0 0 var(--border-radius-large) var(--border-radius-large);
+    box-shadow: 0 8px 6px -6px var(--box-shadow-dark);
+  }
+
+  .navbar {
+    display: block;
+    margin: 10px;
+    text-align: center;
+  }
+
+  nav a {
+    display: block;
+    padding: var(--gap-small);
+    color: var(--text-green);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  nav a.current {
+    color: white;
+  }
+
+  #title {
+    display: block;
+    grid-column-start: 1;
   }
 }
 
 @media screen and (max-width: 700px) {
-
-  nav li {
-    padding: 0;
-
-  }
-
   .page-content {
     width: 95%;
   }
 
   header {
     padding: 15px;
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .navbar {
-    display: block;
-    margin: 10px;
-    grid-column-start: 1;
-    text-align: center;
-  }
-
-  nav a {
-    display: block;
-    padding: 5px;
-  }
-
-  .page-content {
-    width: 95%;
   }
 
   .container {
@@ -278,23 +334,17 @@ hr {
   }
 
   .form-set {
-  float: left;
-  margin-right: 50px;
-}
+    float: left;
+    margin-right: 50px;
+  }
 
-.form-set label {
-  display: block;
-  padding-bottom: 5px;
-}
-
-.form-set input {
-  padding: 10px;
-  width: 100%;
-}
-
-  #title {
+  .form-set label {
     display: block;
-    grid-column-start: 1;
-    text-align: center;
+    padding-bottom: 5px;
+  }
+
+  .form-set input {
+    padding: 10px;
+    width: 100%;
   }
 }

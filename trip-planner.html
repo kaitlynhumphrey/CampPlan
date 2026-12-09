@@ -5,6 +5,7 @@
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trip Planner - Camp Plan</title>
     <link rel="stylesheet" href="css/general.css" />
+    <script src="js/nav.js" defer></script>
     <link rel="stylesheet" href="css/trip-planner.css" />
   </head>
   <body>
@@ -19,7 +20,16 @@
         <h1 id="title">Camp Plan</h1>
       </a>
       <nav aria-label="Main navigation">
-        <ul>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Open menu"
+        >
+          <img src="icons/hamburger-menu.svg" alt="" width="32" height="32" />
+        </button>
+        <ul id="navLinks">
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
           <li class="navbar">

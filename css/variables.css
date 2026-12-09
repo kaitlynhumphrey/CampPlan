@@ -30,6 +30,7 @@
 
   /* -- Box Shadow -- */
   --box-shadow-light: rgba(0, 0, 0, 0.025);
+  --box-shadow-dark: rgba(0, 0, 0, 0.1);
 
   /* -- Gap Dimensions -- */
   --gap-large: 1.5rem;
