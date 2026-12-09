@@ -37,65 +37,530 @@
     </header>
 
     <main>
-      <h2 class="page-title">Plan Your Trip</h2>
+      <h2 class="page-title">Find Your Perfect Campsite</h2>
 
       <div class="container page-content">
-        <form id="campsite-form" action="#" method="post">
-          <fieldset>
-            <div>
-              <p class="question-number">1</p>
-              <p class="question-label">Question</p>
-              <h2 class="field-title">Question Title</h2>
-              <p>Details</p>
-            </div>
+        <p class="matcher-intro">
+          New to camping? No problem! Answer a few quick questions about your
+          family and we'll match you with campgrounds you'll love.
+        </p>
 
-            <div class="question">
-              <legend><h3>Answer</h3></legend>
+        <form id="matcherForm">
+          <!-- Question 1: Who's coming -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">1</span>
+              <span class="field-title">Who's coming along?</span>
+            </legend>
+            <p class="question-details">
+              Tell us about your crew so we can find a spot everyone will love.
+              Pick all that apply.
+            </p>
 
-              <div class="form-set">
-                <label for="field1">Field 1</label>
-                <input type="text" id="field1" name="field1" />
-              </div>
+            <div class="image-choices">
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="crew"
+                  value="little-kids"
+                  data-facilities="playground,toilets,drinking-water,picnic-areas"
+                />
+                <img
+                  src="photos/matcher/toddler.webp"
+                  alt="Three toddlers looking at the ground in a tent"
+                />
+                <span>Little ones (under 5)</span>
+              </label>
 
-              <div class="form-set">
-                <label for="field2">Field 2</label>
-                <input type="text" id="field2" name="field2" />
-              </div>
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="crew"
+                  value="school-kids"
+                  data-facilities="playground"
+                  data-activities="interpretive-programs,swimming"
+                />
+                <img
+                  src="photos/matcher/kids.avif"
+                  alt="Kids looking through a magnifying glass"
+                />
+                <span>School-age kids</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="crew"
+                  value="teens"
+                  data-facilities="bike-park"
+                  data-activities="climbing,cycling"
+                />
+                <img
+                  src="photos/matcher/teens.jpg"
+                  alt="Teenager riding a mountain bike"
+                />
+                <span>Teens</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="crew"
+                  value="dog"
+                  data-activities="pets-on-leash"
+                />
+                <img
+                  src="photos/matcher/pets.jpg"
+                  alt="Two dogs inside a tent"
+                />
+                <span>A pet</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="crew"
+                  value="big-group"
+                  data-camping="Group camping"
+                />
+                <img
+                  src="photos/matcher/group-camping.jpg"
+                  alt="Several tents set up in a circle"
+                />
+                <span>A big group of families</span>
+              </label>
             </div>
           </fieldset>
 
-          <hr />
-          <fieldset>
-            <div class="field-title">
-              <p class="question-number">2</p>
-              <p class="question-label">Question</p>
-              <h2 class="field-title">Question Title</h2>
-              <p>Details</p>
-            </div>
+          <!-- Question 2: Comfort level -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">2</span>
+              <span class="field-title"
+                >How do you feel about "roughing it"?</span
+              >
+            </legend>
+            <p class="question-details">
+              There are no wrong answers. Lots of families start with a roof
+              overhead!
+            </p>
 
-            <div class="question">
-              <legend><h3>Answer</h3></legend>
+            <div class="image-choices">
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="comfort"
+                  value="roof"
+                  data-camping="Cabins and huts,Yurt"
+                />
+                <img src="photos/matcher/cabin.jpg" alt="Cabin in the forest" />
+                <span>"I need a real bed and walls"</span>
+              </label>
 
-              <div class="form-set">
-                <label for="field3">Field 1</label>
-                <input type="text" id="field3" name="field3" />
-              </div>
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="comfort"
+                  value="tent-comforts"
+                  data-facilities="toilets,showers,drinking-water"
+                />
+                <img src="photos/tent.jpg" alt="Tent set up at a campground" />
+                <span>"Tents are fine, but I want toilets and showers"</span>
+              </label>
 
-              <div class="form-set">
-                <label for="field4">Field 2</label>
-                <input type="text" id="field4" name="field4" />
-              </div>
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="comfort"
+                  value="rv"
+                  data-camping="RV-accessible camping"
+                  data-facilities="electrical-hook-ups,sani-station"
+                />
+                <img
+                  src="photos/matcher/rv.avif"
+                  alt="RV parked at a forest campsite"
+                />
+                <span>"We're bringing the RV or trailer"</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="comfort"
+                  value="wild"
+                  data-camping="Wilderness camping,Backcountry camping,Hut"
+                />
+                <img
+                  src="photos/matcher/wilderness.webp"
+                  alt="Lone tent on a mountain ridge"
+                />
+                <span>"Bring on the wild!"</span>
+              </label>
             </div>
           </fieldset>
+
+          <!-- Question 3: Gear distance -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">3</span>
+              <span class="field-title"
+                >How far do you want to carry your stuff?</span
+              >
+            </legend>
+            <p class="question-details">
+              Some campsites are right beside your car. Others are a short walk,
+              or even a paddle, away.
+            </p>
+
+            <div class="image-choices">
+              <label class="image-choice">
+                <input type="radio" name="gear" value="drive-up" />
+                <img
+                  src="photos/matcher/car-camping.jpg"
+                  alt="Car with its trunk open beside a tent"
+                />
+                <span>"Park right next to the tent, please"</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="gear"
+                  value="walk-in"
+                  data-camping="Walk-in camping"
+                />
+                <img
+                  src="photos/matcher/walk-in.webp"
+                  alt="Family carrying a cooler down a forest path"
+                />
+                <span>"A short walk is an adventure!"</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="gear"
+                  value="hike-in"
+                  data-camping="Backcountry camping"
+                />
+                <img
+                  src="photos/hiking.jpg"
+                  alt="Hikers with backpacks on a trail"
+                />
+                <span>"We'll hike in with backpacks"</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="gear"
+                  value="paddle-in"
+                  data-camping="Marine-accessible camping"
+                  data-facilities="boat-launch"
+                />
+                <img
+                  src="photos/matcher/canoe.jpg"
+                  alt="Canoe loaded with camping gear"
+                />
+                <span>"Let's paddle there!"</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Question 4: Afternoon activities -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">4</span>
+              <span class="field-title"
+                >Picture your perfect afternoon at camp. What are you
+                doing?</span
+              >
+            </legend>
+            <p class="question-details">Pick your favourites.</p>
+
+            <div class="image-choices">
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="lake"
+                  data-activities="swimming,canoeing,kayaking"
+                />
+                <img
+                  src="photos/matcher/lake.jpg"
+                  alt="Kids jumping off a dock into a lake"
+                />
+                <span>Splashing around at the lake</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="trail"
+                  data-activities="hiking,wildlife-viewing"
+                />
+                <img
+                  src="photos/matcher/trail.jpg"
+                  alt="Family walking along a forest trail"
+                />
+                <span>Exploring a trail with snacks</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="learning"
+                  data-activities="interpretive-programs"
+                  data-facilities="information"
+                />
+                <img
+                  src="photos/matcher/ranger.jpg"
+                  alt="Park ranger teaching two kids"
+                />
+                <span>Learning something new about nature</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="fishing"
+                  data-activities="fishing"
+                />
+                <img
+                  src="photos/matcher/fishing.jpg"
+                  alt="Child proudly holding up a small fish"
+                />
+                <span>Waiting for a fish to bite</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="biking"
+                  data-activities="cycling,e-biking"
+                  data-facilities="bike-park"
+                />
+                <img
+                  src="photos/matcher/biking.jpg"
+                  alt="Family riding bikes on a gravel path"
+                />
+                <span>Rolling around on wheels</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="relaxing"
+                  data-activities="disc-golf"
+                  data-facilities="picnic-areas,picnic-shelters"
+                />
+                <img
+                  src="photos/matcher/picnic.jpg"
+                  alt="Picnic table with snacks and card games"
+                />
+                <span>Hanging out and relaxing at camp</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="adventure"
+                  data-activities="climbing,caving,horseback-riding"
+                />
+                <img
+                  src="photos/matcher/adventure.webp"
+                  alt="Teen climbing a rock wall with a helmet on"
+                />
+                <span>Trying something big and new</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="afternoon"
+                  value="water-sports"
+                  data-activities="scuba-diving,waterskiing,windsurfing"
+                />
+                <img
+                  src="photos/matcher/windsurfing.jpg"
+                  alt="Windsurfer gliding across a lake"
+                />
+                <span>Big water adventures</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Question 5: Evenings -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">5</span>
+              <span class="field-title">What does your evening look like?</span>
+            </legend>
+            <p class="question-details">Pick all that apply.</p>
+
+            <div class="image-choices">
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="evening"
+                  value="campfire"
+                  data-facilities="campfires"
+                />
+                <img
+                  src="photos/campfire.jpg"
+                  alt="Crackling campfire at dusk"
+                />
+                <span>S'mores around the fire</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="evening"
+                  value="wildlife"
+                  data-activities="wildlife-viewing"
+                />
+                <img
+                  src="photos/matcher/wildlife.webp"
+                  alt="Deer grazing in a meadow at dusk"
+                />
+                <span>Watching for wildlife</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="checkbox"
+                  name="evening"
+                  value="cozy"
+                  data-camping="Cabins and huts,Yurt"
+                  data-facilities="showers"
+                />
+                <img
+                  src="photos/matcher/cozy-cabin.jpg"
+                  alt="Lantern glowing inside a cabin"
+                />
+                <span>A warm shower, then into bed</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Question 6: Season -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">6</span>
+              <span class="field-title">When are you thinking of going?</span>
+            </legend>
+
+            <div class="image-choices">
+              <label class="image-choice">
+                <input type="radio" name="season" value="summer" />
+                <img
+                  src="photos/matcher/summer.jpg"
+                  alt="Sunny lake surrounded by trees"
+                />
+                <span>Summer</span>
+              </label>
+
+              <label class="image-choice">
+                <input type="radio" name="season" value="spring-fall" />
+                <img
+                  src="photos/matcher/spring-fall.jpg"
+                  alt="Tent in an autumnal forest next to a lake"
+                />
+                <span>Spring or fall</span>
+              </label>
+
+              <label class="image-choice">
+                <input
+                  type="radio"
+                  name="season"
+                  value="winter"
+                  data-camping="Winter camping"
+                  data-activities="winter-recreation"
+                  data-facilities="hotspring"
+                />
+                <img
+                  src="photos/matcher/winter.avif"
+                  alt="Tent in a snowy forest at night "
+                />
+                <span>Winter</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Question 7: Extra needs -->
+          <fieldset class="question">
+            <legend>
+              <span class="question-number">7</span>
+              <span class="field-title">Anything else we should know?</span>
+            </legend>
+            <p class="question-details">
+              We want everyone to feel welcome and prepared.
+            </p>
+
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="extras"
+                  value="accessibility"
+                  data-facilities="accessibility-information"
+                />
+                Someone in our group uses a wheelchair or has mobility needs
+              </label>
+
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="extras"
+                  value="ev"
+                  data-facilities="ev-charging"
+                />
+                We're driving an electric vehicle
+              </label>
+
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="extras"
+                  value="first-time"
+                  data-facilities="information"
+                  data-activities="interpretive-programs"
+                />
+                This is our first time, and we'd love some extra help
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-buttons">
+            <button id="resetBtn" class="link-btn" type="reset">
+              Start Over
+            </button>
+            <button id="matchBtn" type="submit">Find My Campsite</button>
+          </div>
         </form>
       </div>
 
-      <input type="submit" form="campsite-form" value="Submit" />
+      <!-- Match Results -->
+      <section id="matchSection" class="page-content" hidden>
+        <h2>Your Campsite Matches</h2>
+        <div id="matchResults" aria-live="polite"></div>
+      </section>
     </main>
 
     <footer>
       <p>contact information</p>
       <p>&copy; 2026 Camp Plan</p>
     </footer>
+
+    <script src="js/parks-api.js" defer></script>
+    <script src="js/list-filters.js" defer></script>
+    <script src="js/campsite-matcher.js" defer></script>
   </body>
 </html>
