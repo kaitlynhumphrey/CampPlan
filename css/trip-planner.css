@@ -15,6 +15,34 @@
   align-items: start;
 }
 
+#searchMenu {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#parksGrid {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#tripOverview {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* make sidebars sticky */
+#searchMenu,
+#tripOverview {
+  position: sticky;
+  top: 1rem;
+}
+
+#searchMenu h2,
+#tripOverview h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
 /* -- Search & Filter Section -- */
 
 #searchMenu {
@@ -24,8 +52,8 @@
   border-radius: var(--border-radius-large);
 }
 
-#searchMenu input[type="text"],
-#searchMenu input[type="date"] {
+#searchMenu input[type='text'],
+#searchMenu input[type='date'] {
   width: 100%;
   padding: 8px;
   border: 1px solid #ccc;
@@ -89,7 +117,6 @@ legend {
   gap: var(--gap-large);
   align-items: stretch;
 }
-
 
 .park-card.container {
   display: flex;
@@ -190,7 +217,6 @@ legend {
   cursor: pointer;
 }
 
-
 .park-attributes-list li.more button:hover {
   border-style: solid;
 }
@@ -224,6 +250,40 @@ legend {
   font-weight: bold;
 }
 
+/* -- Sidebar Dropdowns -- */
+#sidePanels {
+  display: contents;
+}
+
+#panelToolbar {
+  display: none;
+  justify-content: space-between;
+  gap: var(--gap-small);
+  padding: var(--gap-medium);
+
+  background-color: white;
+  border-radius: var(--border-radius-medium);
+  border: 1px solid var(--border-light);
+
+  box-shadow: 2px 2px var(--box-shadow-light);
+}
+
+.panel-toggle {
+  padding: var(--gap-xsmall);
+
+  background-color: var(--primary-green);
+  border-radius: var(--border-radius-large);
+}
+
+.panel-toggle:hover,
+.panel-toggle[aria-expanded='true'] {
+  background-color: var(--text-green);
+}
+
+.panel-toggle img {
+  display: block;
+}
+
 @media screen and (max-width: 1032px) {
   #tripPlannerGrid {
     grid-template-columns: 1fr;
@@ -231,11 +291,12 @@ legend {
   }
 
   #searchMenu {
-    padding: 2.5rem;
-    
+    padding: var(--gap-large);
   }
 
   #parksGrid {
+    grid-column: auto;
+    grid-row: auto;
     grid-template-columns: 1fr;
   }
 
@@ -243,6 +304,36 @@ legend {
     grid-column: 1;
     min-width: 0;
     margin-right: 0;
+  }
+
+  #sidePanels {
+    display: block;
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+  }
+
+  #panelToolbar {
+    display: flex;
+  }
+
+  #searchMenu,
+  #tripOverview {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+
+    border-top: none;
+    border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+    box-shadow: 2px 2px var(--box-shadow-light);
+  }
+
+  #searchMenu:not(.open),
+  #tripOverview:not(.open) {
+    display: none;
   }
 
   .park-name {
@@ -280,31 +371,30 @@ legend {
     overflow-wrap: anywhere;
   }
 
-    .grid-col-2 {
+  .grid-col-2 {
     grid-template-columns: 1fr;
   }
 }
 
 /* Add to Trip button */
- .park-info > .add-trip-btn {
-    background-color: var(--primary-green);
-    color: white;
-    padding: 12px 20px;
-    border-radius: var(--border-radius-medium);
-    font-size: 15px;
-    width: 100%;
-    margin-top: auto;
-    margin-bottom: 1rem;
-    cursor: pointer;
+.park-info > .add-trip-btn {
+  background-color: var(--primary-green);
+  color: white;
+  padding: 12px 20px;
+  border-radius: var(--border-radius-medium);
+  font-size: 15px;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 1rem;
+  cursor: pointer;
 }
 
-  .park-info > .add-trip-btn:hover {
-      background-color: var(--text-green);
-      color: white;
-  }
+.park-info > .add-trip-btn:hover {
+  background-color: var(--text-green);
+  color: white;
+}
 
-
-  #searchBtn,
+#searchBtn,
 #tripOverview > button {
   background-color: var(--primary-green);
   color: white;
@@ -320,30 +410,15 @@ legend {
 }
 
 #clearFiltersBtn {
-    background-color: white;
-    color: var(--primary-green);
-    border: 1px solid var(--primary-green);
-    border-radius: var(--border-radius-medium);
-    padding: 10px;
-    width: 100%;
-    cursor: pointer;
+  background-color: white;
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+  border-radius: var(--border-radius-medium);
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
 }
 
 #clearFiltersBtn:hover {
-    background-color: var(--secondary-green);
+  background-color: var(--secondary-green);
 }
-@media (max-width: 700px) {
-    #searchMenu {
-        order: 1;
-    }
-
-    #tripOverview {
-        order: 2;
-    }
-
-    #parksGrid {
-        order: 3;
-    }
-}
-
-

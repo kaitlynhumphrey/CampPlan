@@ -62,72 +62,95 @@
     </header>
     <h2 class="page-title">Plan Your Trip</h2>
     <div id="tripPlannerGrid">
-      <!-- Search Menu Sidebar -->
-      <aside id="searchMenu">
-        <h2>Search & Filter</h2>
-        <form class="grid-col-1" id="searchForm">
-          <div class="stacked-field">
-            <label for="region">Region</label>
-            <input type="text" id="region" />
-          </div>
-
-          <div class="grid-col-2">
-            <div class="stacked-field">
-              <label for="arriveDate">Arrive</label>
-              <input type="date" id="arriveDate" />
-            </div>
-            <div class="stacked-field">
-              <label for="departDate">Depart</label>
-              <input type="date" id="departDate" />
-            </div>
-          </div>
-
-          <hr />
-
-          <h3 class="filter-heading">Filters</h3>
-
-          <fieldset class="filter">
-            <legend>Facilities</legend>
-            <div
-              id="facilitiesList"
-              class="checkbox-list collapsible-list"
-            ></div>
-            <button class="link-btn collapse-toggle" type="button">
-              Show More
-            </button>
-          </fieldset>
-
-          <fieldset class="filter">
-            <legend>Activities</legend>
-            <div
-              id="activitiesList"
-              class="checkbox-list collapsible-list"
-            ></div>
-            <button class="link-btn collapse-toggle" type="button">
-              Show More
-            </button>
-          </fieldset>
-          <button id="searchBtn" type="submit">Apply Filters</button>
-
-          <button id="clearFiltersBtn" type="button" onclick="clearFilters()">
-            Clear Filters
+      <div id="sidePanels">
+        <div id="panelToolbar">
+          <button
+            class="panel-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="searchMenu"
+            aria-label="Search menu"
+          >
+            <img src="icons/search.svg" alt="" width="24" height="24" />
           </button>
-        </form>
-      </aside>
+          <button
+            class="panel-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tripOverview"
+            aria-label="Trip overview"
+          >
+            <img src="icons/plan.svg" alt="" width="24" height="24" />
+          </button>
+        </div>
+
+        <!-- Search Menu Sidebar -->
+        <aside id="searchMenu">
+          <h2>Search & Filter</h2>
+          <form class="grid-col-1" id="searchForm">
+            <div class="stacked-field">
+              <label for="region">Region</label>
+              <input type="text" id="region" />
+            </div>
+
+            <div class="grid-col-2">
+              <div class="stacked-field">
+                <label for="arriveDate">Arrive</label>
+                <input type="date" id="arriveDate" />
+              </div>
+              <div class="stacked-field">
+                <label for="departDate">Depart</label>
+                <input type="date" id="departDate" />
+              </div>
+            </div>
+
+            <hr />
+
+            <h3 class="filter-heading">Filters</h3>
+
+            <fieldset class="filter">
+              <legend>Facilities</legend>
+              <div
+                id="facilitiesList"
+                class="checkbox-list collapsible-list"
+              ></div>
+              <button class="link-btn collapse-toggle" type="button">
+                Show More
+              </button>
+            </fieldset>
+
+            <fieldset class="filter">
+              <legend>Activities</legend>
+              <div
+                id="activitiesList"
+                class="checkbox-list collapsible-list"
+              ></div>
+              <button class="link-btn collapse-toggle" type="button">
+                Show More
+              </button>
+            </fieldset>
+            <button id="searchBtn" type="submit">Apply Filters</button>
+
+            <button id="clearFiltersBtn" type="button" onclick="clearFilters()">
+              Clear Filters
+            </button>
+          </form>
+        </aside>
+
+        <!-- Trip Overview Sidebar -->
+        <section id="tripOverview">
+          <h2>Trip Overview</h2>
+
+          <div id="selectedStops">
+            <p>No campgrounds added yet.</p>
+          </div>
+
+          <button type="button" onclick="saveTrip()">Save Plan</button>
+        </section>
+      </div>
 
       <!-- Search Results -->
       <main id="parksGrid" aria-label="Park search results"></main>
-
-      <!-- Trip Overview Sidebar -->
-      <section id="tripOverview">
-        <h2>Trip Overview</h2>
-
-        <div id="selectedStops">
-          <p>No campgrounds added yet.</p>
-        </div>
-
-        <button type="button" onclick="saveTrip()">Save Plan</button>
-      </section>
     </div>
     <footer>
       <p>contact information</p>

@@ -392,3 +392,29 @@ function editDates(index) {
 
   displayTrip();
 }
+
+//--------------------------------------
+//  Opens/closes a sidebar dropdown on tablet & mobile.
+//  Only one dropdown can be open at a time.
+//--------------------------------------
+function togglePanel(event) {
+  const toggle = event.currentTarget;
+  const content = document.getElementById(toggle.getAttribute('aria-controls'));
+  const isOpen = !content.classList.contains('open');
+
+  document.querySelectorAll('.panel-toggle').forEach((otherToggle) => {
+    const otherContent = document.getElementById(
+      otherToggle.getAttribute('aria-controls'),
+    );
+
+    otherContent.classList.remove('open');
+    otherToggle.setAttribute('aria-expanded', false);
+  });
+
+  content.classList.toggle('open', isOpen);
+  toggle.setAttribute('aria-expanded', isOpen);
+}
+
+document.querySelectorAll('.panel-toggle').forEach((toggle) => {
+  toggle.addEventListener('click', togglePanel);
+});

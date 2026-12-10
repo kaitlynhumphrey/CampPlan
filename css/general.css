@@ -272,6 +272,7 @@ hr {
   header {
     position: relative; /* anchors the dropdown menu */
     grid-template-columns: 1fr auto;
+    z-index: 20;
   }
 
   .menu-toggle {
