@@ -29,6 +29,5 @@ An internet connection is required to retrieve campground information from the B
 ## Future Enhancements
 
 - User accounts and cloud storage.
-- Campground reservation integration.
-- Weather information for camping destinations.
 - Sharing camping itineraries with other users.
+- Migrate to using a web framework (React).
