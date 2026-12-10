@@ -113,7 +113,7 @@ legend {
 /* -- Park Results Section -- */
 #parksGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
   gap: var(--gap-large);
   align-items: stretch;
 }
