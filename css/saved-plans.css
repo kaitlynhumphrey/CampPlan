@@ -85,5 +85,12 @@ main {
     border-radius: var(--border-radius-medium);
 }
 
-
-
+/* Trip countdown timer */
+.trip-countdown {
+    background-color: var(--secondary-green);
+    color: var(--text-green);
+    padding: 12px;
+    border-radius: var(--border-radius-medium);
+    font-weight: bold;
+    text-align: center;
+}

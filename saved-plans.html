@@ -3,16 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="descrition" content="View saved campsites and activties">
 
-    <title>Saved Plans| Camp Plan</title>
+    <meta name="description" content="View and manage your saved camping trips, campgrounds and planned activities in British Columbia." />
+
+    <title>Saved Plans | Camp Plan</title>
 
     <link rel="stylesheet" href="css/general.css" />
+
+    <script src="js/nav.js" defer></script>
     <link rel="stylesheet" href="css/saved-plans.css" />
 
-    <link rel="canonical" href="https://kaitlynhumphrey.github.io/CampPlan/saved-plans.html"/>
-
-  </head>
+    <link rel="canonical" href="https://kaitlynhumphrey.github.io/CampPlan/saved-plans.html" />
+</head>
 
   <body>
     <header>
@@ -26,7 +28,16 @@
         <h1 id="title">Camp Plan</h1>
       </a>
       <nav aria-label="Main navigation">
-        <ul>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Open menu"
+        >
+          <img src="icons/hamburger-menu.svg" alt="" width="32" height="32" />
+        </button>
+        <ul id="navLinks">
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
           <li class="navbar">
@@ -36,12 +47,17 @@
             <a href="plan-activites.html">Activity Planner</a>
           </li>
           <li class="navbar"><a href="trip-planner.html">Trip Planner</a></li>
-          <li class="navbar"><a href="saved-plans.html">Saved Plans</a></li>
+          <li class="navbar">
+            <a href="saved-plans.html" class="current">Saved Plans</a>
+          </li>
         </ul>
       </nav>
     </header>
 
     <main>
+      <button type="button" id="clearPlansBtn" onclick="clearAllPlans()">
+        Clear All Plans
+      </button>
       <section id="savedPlans"></section>
     </main>
 

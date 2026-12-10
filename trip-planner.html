@@ -2,17 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Search and filter campsites in British Columbia">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trip Planner - Camp Plan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Search and filter campsites in British Columbia"
+    />
 
-
-    <title>Filter and search campsites in British Columbia - trip planner| Camp Plan</title>
+    <title>
+      Filter and search campsites in British Columbia - trip planner| Camp Plan
+    </title>
     <link rel="stylesheet" href="css/general.css" />
+    <script src="js/nav.js" defer></script>
     <link rel="stylesheet" href="css/trip-planner.css" />
 
-    <link rel="canonical" href="https://kaitlynhumphrey.github.io/CampPlan/trip-planner.html"/>
-
+    <link
+      rel="canonical"
+      href="https://kaitlynhumphrey.github.io/CampPlan/trip-planner.html"
+    />
   </head>
+
   <body>
     <header>
       <a href="index.html" id="homeLink" tabindex="1">
@@ -25,7 +35,16 @@
         <h1 id="title">Camp Plan</h1>
       </a>
       <nav aria-label="Main navigation">
-        <ul>
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Open menu"
+        >
+          <img src="icons/hamburger-menu.svg" alt="" width="32" height="32" />
+        </button>
+        <ul id="navLinks">
           <li class="navbar"><a href="index.html">Home</a></li>
           <li class="navbar"><a href="Campsite-About.html">About</a></li>
           <li class="navbar">
@@ -34,7 +53,9 @@
           <li class="navbar">
             <a href="plan-activites.html">Activity Planner</a>
           </li>
-          <li class="navbar"><a href="trip-planner.html">Trip Planner</a></li>
+          <li class="navbar">
+            <a href="trip-planner.html" class="current">Trip Planner</a>
+          </li>
           <li class="navbar"><a href="saved-plans.html">Saved Plans</a></li>
         </ul>
       </nav>
@@ -61,8 +82,6 @@
             </div>
           </div>
 
-          <button id="searchBtn" type="submit">Search</button>
-
           <hr />
 
           <h3 class="filter-heading">Filters</h3>
@@ -88,27 +107,29 @@
               Show More
             </button>
           </fieldset>
+          <button id="searchBtn" type="submit">Apply Filters</button>
+
+          <button id="clearFiltersBtn" type="button" onclick="clearFilters()">
+            Clear Filters
+          </button>
         </form>
       </aside>
 
       <!-- Search Results -->
-      <main id="parksGrid"  aria-label="Park search results"></main>
+      <main id="parksGrid" aria-label="Park search results"></main>
 
       <!-- Trip Overview Sidebar -->
       <section id="tripOverview">
-      <h2>Trip Overview</h2>
+        <h2>Trip Overview</h2>
 
-      <div id="selectedStops">
+        <div id="selectedStops">
           <p>No campgrounds added yet.</p>
-      </div>
+        </div>
 
-      <button type="button" onclick="saveTrip()">
-          Save Plan
-      </button>
-    </section>
-
+        <button type="button" onclick="saveTrip()">Save Plan</button>
+      </section>
     </div>
-     <footer>
+    <footer>
       <p>contact information</p>
       <p>&copy; 2026 Camp Plan</p>
     </footer>
