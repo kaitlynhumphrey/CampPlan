@@ -26,6 +26,9 @@ addActivityButton.addEventListener("click", addActivity);
 //running plan select by default to fill out the campground select 
 if (listOfPlans.length > 0) {
     onPlanSelect();
+} else {
+    document.getElementById("activityPlanner").innerHTML =
+        "<p>You have no trips to plan activities for yet</p>";
 }
 
 function onPlanSelect() {

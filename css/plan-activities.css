@@ -2,6 +2,16 @@
   Styling for components of plan-activites.html
 ----------------------------------------------------------*/
 
+#activityPlanner > p {
+    background-color: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-medium);
+    padding: 36px 20px;
+    margin-top: 20px;
+    color: var(--text-brown);
+    text-align: center;
+}
+
 .campsite-image {
     width: 10%;
     max-width: 300px;
