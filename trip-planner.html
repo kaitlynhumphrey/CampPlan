@@ -153,9 +153,28 @@
       <main id="parksGrid" aria-label="Park search results"></main>
     </div>
     <footer>
-      <p>contact information</p>
-      <p>&copy; 2026 Camp Plan</p>
-    </footer>
+    <p>Contact Us</p>
+
+    <p>
+        For inquiries, visit our
+        <a href="Campsite-About.html">About Page</a>.
+    </p>
+
+    <p>&copy; 2026 Camp Plan</p>
+
+    <p id="lastUpdated"></p>
+
+    <p>
+        <a href="https://bcparks.ca/" target="_blank">BC Parks</a>
+        |
+        <a href="https://www.hellobc.com/" target="_blank">Explore British Columbia</a>
+    </p>
+</footer>
+
+  <script>
+    document.getElementById("lastUpdated").textContent =
+        "Last updated: " + document.lastModified;
+  </script>
 
     <script src="js/parks-api.js" defer></script>
     <script src="js/trip-planner.js" defer></script>
