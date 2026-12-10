@@ -89,8 +89,16 @@ nav a:active {
   color: black;
 }
 
+nav a:visited:not(.current):not(:active) {
+  color: var(--secondary-green);
+}
+
 nav a:hover {
   text-decoration: underline;
+}
+
+nav a:focus-visible {
+  outline: 2px solid currentColor;
 }
 
 /* Hamburger Button (shown on tablet & mobile) */
@@ -311,6 +319,10 @@ hr {
     border-bottom: 1px solid var(--border-light);
   }
 
+  nav a:visited:not(.current):not(:active) {
+    color: var(--text-brown);
+  }
+
   nav a.current {
     color: white;
   }
@@ -349,23 +361,6 @@ hr {
     width: 100%;
   }
 }
-
-nav a:link {
-    color: white;
-}
-
-nav a:visited {
-    color: white;
-}
-
-nav a:active {
-    color: var(--secondary-sand);
-}
-
-nav a:focus {
-    outline: 2px solid white;
-}
-
 
 footer a {
     color: white;
