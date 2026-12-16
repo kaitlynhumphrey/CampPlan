@@ -188,7 +188,7 @@ function saveTrip() {
     return;
   }
 
-  let tripName = prompt('Enter a name for your trip:');
+  let tripName = prompt('Enter a name for your trip:', existingTripName);
 
   if (tripName === null || tripName.trim() === '') {
     return;
@@ -216,7 +216,11 @@ function saveTrip() {
 
   let savedTrips = JSON.parse(localStorage.getItem('savedTrips')) || [];
 
-  savedTrips.push(trip);
+  if (editingTripIndex !== null && savedTrips[editingTripIndex]) {
+    savedTrips[editingTripIndex] = trip;
+  } else {
+    savedTrips.push(trip);
+  }
 
   localStorage.setItem('savedTrips', JSON.stringify(savedTrips));
 
